@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Học tiếng Trung cùng Minh Thư. Thử chọn từ, ghép câu và tìm hiểu lớp giao tiếp, luyện thi HSK 1–4.">
+  <meta name="theme-color" content="#8f1d1d">
+  <title>Tiếng Trung Minh Thư | Học thử và khám phá lớp HSK 1–4</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Noto+Serif:ital,wght@0,400;0,600;0,700;1,400&display=swap">
+  <link rel="stylesheet" href="assets/css/style.css?v=12">
+  <link rel="stylesheet" href="assets/css/site-shell.css?v=16">
+  <link rel="stylesheet" href="assets/css/experience.css?v=15">
+  <script src="assets/js/site-tabs.js?v=16" defer></script>
+  <script src="assets/js/site-theme.js?v=7" defer></script>
+  <script src="assets/js/lesson-bank.js?v=4" defer></script>
+  <script src="assets/js/lesson-effects.js?v=7" defer></script>
+  <script src="assets/js/site-weather.js?v=7" defer></script>
+  <script src="assets/js/lesson.js?v=13" defer></script>
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">Đến nội dung chính</a>
+  <header class="site-header">
+    <div class="season-snow" aria-hidden="true">
+      <div class="winter-landscape"><b></b><b></b><b></b></div>
+      <div class="winter-flakes"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    </div>
+    <div class="wrap header-inner">
+      <a class="brand" href="#top">
+        <span class="seal" lang="zh-Hans" aria-hidden="true">明</span>
+        <span>Tiếng Trung Minh Thư<small lang="zh-Hans">明书老师</small></span>
+      </a>
+      <div class="header-actions">
+        <div class="season-display">
+          <span class="season-motif" aria-hidden="true"><i></i><i></i></span>
+          <p class="season-label" id="season-label" hidden></p>
+        </div>
+        <a class="button button-outline header-contact" href="#lien-he">Hỏi lịch học</a>
+      </div>
+    </div>
+    <nav class="site-tabs-wrap" aria-label="Điều hướng chính">
+      <div class="wrap site-tabs" id="site-tabs">
+        <a id="tab-home" href="#trang-chu">Trang chủ</a>
+        <a id="tab-teacher" href="#gioi-thieu">Giáo viên</a>
+        <a id="tab-courses" href="#khoa-hoc">Khóa học</a>
+        <a id="tab-support" href="#quyen-loi">Quyền lợi</a>
+        <a id="tab-tuition" href="#hoc-phi">Học phí</a>
+        <a id="tab-practice" href="#hoc-thu">Học thử</a>
+        <a id="tab-contact" href="#lien-he">Đăng ký</a>
+        <span class="site-tab-indicator" aria-hidden="true"></span>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <div id="trang-chu">
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="wrap hero-grid">
+          <div class="hero-copy" data-enter="1" data-from="left">
+            <p class="eyebrow">Lớp tiếng Trung cùng Minh Thư</p>
+            <h1 id="hero-title">Tiếng Trung bắt đầu bằng <em>một câu chào.</em></h1>
+            <p class="lead">Từ câu “xin chào” đầu tiên đến lúc tự tin trò chuyện. Bạn có thể học cùng mình để giao tiếp, đi du lịch hoặc chuẩn bị cho kỳ thi HSK 1–4.</p>
+            <div class="actions">
+              <a class="button button-primary" href="#hoc-thu">Chơi thử 3 câu</a>
+              <a class="button button-outline" href="#khoa-hoc">Xem lộ trình</a>
+            </div>
+            <p class="hero-note">Lớp cá nhân hoặc nhóm nhỏ <span aria-hidden="true">·</span> Online và trực tiếp</p>
+          </div>
+          <figure class="hero-portrait" data-enter="2" data-from="right">
+            <div class="portrait-stage">
+              <img src="assets/images/teacher-minh-thu-cutout.webp?v=2" width="728" height="1222" alt="Minh Thư, giáo viên tiếng Trung" fetchpriority="high">
+            </div>
+            <div class="phrase-card" id="season-phrase" data-enter="3" data-from="card">
+              <span data-part="han" lang="zh-Hans">你好！</span>
+              <span data-part="pinyin" lang="zh-Latn">Nǐ hǎo!</span>
+              <span data-part="meaning">Xin chào!</span>
+            </div>
+            <figcaption>Nguyễn Thị Minh Thư <span lang="zh-Hans">明书老师</span></figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="welcome" id="loi-chao" aria-labelledby="welcome-title" hidden>
+        <div class="wrap welcome-grid" data-enter="4" data-from="bottom">
+          <div>
+            <h2 id="welcome-title">Chào bạn, hôm nay bạn muốn học gì?</h2>
+            <p id="goal-message" aria-live="polite">Chọn điều bạn muốn làm với tiếng Trung.</p>
+          </div>
+          <div class="goal-options" role="group" aria-label="Mục tiêu học tiếng Trung">
+            <button type="button" data-goal="start" aria-pressed="false">Bắt đầu từ số 0</button>
+            <button type="button" data-goal="speak" aria-pressed="false">Tập giao tiếp</button>
+            <button type="button" data-goal="exam" aria-pressed="false">Luyện thi HSK</button>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <section class="section teacher" id="gioi-thieu" aria-labelledby="teacher-title">
+      <div class="wrap teacher-grid">
+        <div data-enter="1" data-from="left">
+          <p class="eyebrow">Người đứng lớp</p>
+          <h2 id="teacher-title">Chào bạn, mình là Minh Thư</h2>
+          <p class="section-intro">Mình là cử nhân Ngôn ngữ Trung Quốc, tốt nghiệp Trường Đại học Khoa học Xã hội và Nhân văn, ĐHQG TP.HCM. Mình sẽ cùng bạn xây dựng lộ trình phù hợp với mục tiêu và thời gian bạn có thể dành cho việc học.</p>
+          <dl class="teacher-facts" data-enter="2" data-from="bottom">
+            <div><dt>5+</dt><dd>Năm giảng dạy</dd></div>
+            <div><dt>100+</dt><dd>Học viên đã dạy</dd></div>
+            <div><dt>HSK 6</dt><dd>Chứng chỉ tiếng Trung</dd></div>
+          </dl>
+        </div>
+        <div class="teacher-details" data-enter="3" data-from="right">
+          <h3>Kinh nghiệm và chứng chỉ</h3>
+          <ul class="clean">
+            <li>Có chứng chỉ HSK 5, HSK 6, HSKK cao cấp và TOCFL (Đài Loan).</li>
+            <li>Từng làm giáo viên và trợ giảng tại Trung tâm Ngoại ngữ Thanh niên Công nhân TP.HCM từ năm 2022.</li>
+            <li>Nhận học bổng toàn phần một học kỳ tiếng Trung tại Đại học Lan Châu năm 2022.</li>
+          </ul>
+          <details>
+            <summary>Xem thêm về mình</summary>
+            <ul class="clean">
+              <li>Tổ chức khóa học tiếng Trung gây quỹ tại CLB Công tác xã hội Nhiệt, thuộc Khoa Ngữ văn Trung Quốc.</li>
+              <li>Tham gia trại giao lưu tại Đại học Thanh Hoa, Đại học Ngoại ngữ Bắc Kinh và Đại học Sơn Đông.</li>
+              <li>Nghiên cứu về Hán tự, làm biên phiên dịch tại công ty du lịch Trung Quốc và phụ trách mảng tiếng Trung tại Lazada.</li>
+              <li>Tham gia khóa Biên phiên dịch tại CTI do giảng viên Đại học Ngoại ngữ Hà Nội giảng dạy.</li>
+              <li>Tỷ lệ đậu HSK 3 ghi nhận trong thông tin lớp học là 100%.</li>
+            </ul>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="section courses" id="khoa-hoc" aria-labelledby="courses-title">
+      <div class="wrap">
+        <div class="section-head" data-enter="1" data-from="left">
+          <p class="eyebrow">Lộ trình HSK 1–4</p>
+          <h2 id="courses-title">Bạn muốn đi tới đâu?</h2>
+          <p class="section-intro">Bắt đầu từ phát âm và những câu quen thuộc, rồi học lên theo mục tiêu của bạn.</p>
+        </div>
+        <div class="course-grid">
+          <article class="course" data-enter="2" data-from="left"><p class="course-level">HSK 1</p><h3>Làm quen</h3><p>Tập phát âm, học từ vựng và nói những câu đơn giản khi chào hỏi, giới thiệu bản thân.</p></article>
+          <article class="course" data-enter="3" data-from="bottom"><p class="course-level">HSK 2</p><h3>Nói về đời thường</h3><p>Mở rộng vốn từ và tập diễn đạt về gia đình, lịch hẹn và những việc hằng ngày.</p></article>
+          <article class="course" data-enter="4" data-from="bottom"><p class="course-level">HSK 3</p><h3>Củng cố bốn kỹ năng</h3><p>Rèn nghe, nói, đọc, viết và làm quen với các dạng bài trong kỳ thi HSK.</p></article>
+          <article class="course" data-enter="5" data-from="right"><p class="course-level">HSK 4</p><h3>Học lên trung cấp</h3><p>Mở rộng vốn từ và cấu trúc câu để diễn đạt ý rõ hơn khi học tập hoặc làm việc.</p></article>
+        </div>
+        <div class="course-extra">
+          <p data-enter="6" data-from="left"><strong>Luyện giao tiếp</strong> Thực hành tình huống mua sắm, du lịch, công việc và trò chuyện về văn hóa.</p>
+          <p data-enter="6" data-from="right"><strong>Luyện thi HSK</strong> Ôn ngữ pháp, phân biệt từ gần nghĩa và thực hành từng dạng đề.</p>
+        </div>
+        <p class="note" data-enter="7" data-from="bottom">Thời lượng tham khảo khoảng 85–95 buổi, gồm các buổi nâng cao. Chương trình HSK 4 học thêm khoảng 50–60 buổi. Số buổi thực tế tùy vào tiến độ và mục tiêu của bạn.</p>
+      </div>
+    </section>
+
+    <section class="section support" id="quyen-loi" aria-labelledby="support-title">
+      <div class="wrap">
+        <div data-enter="1" data-from="left">
+          <h2 id="support-title">Hỗ trợ trong quá trình học</h2>
+          <p class="section-intro support-intro">Hôm nay đọc trọn một câu, buổi sau thử tự nói câu đó. Những lần luyện ngắn và đều đặn sẽ giúp tiếng Trung dần trở nên quen thuộc. Nếu vướng ở đâu, cứ hỏi mình nhé. Bạn cũng có thể xem lại bài hoặc luyện thêm cùng lớp.</p>
+        </div>
+        <div class="support-grid">
+          <div data-enter="2" data-from="left"><h3>Tài liệu để ôn lại</h3><p>Kho hơn 80 tài liệu, ảnh chụp bài giảng và video ghi lại buổi học. Khi gặp lỗi kỹ thuật, bạn có thể chủ động ghi hình hoặc nhận bản tóm tắt ngữ pháp.</p></div>
+          <div data-enter="3" data-from="bottom"><h3>Luyện thêm khi cần</h3><p>Có buổi phụ đạo ngữ pháp và luyện nghe miễn phí. Bạn còn được hướng dẫn dịch hai chiều và tìm hiểu thêm về văn hóa, lịch sử.</p></div>
+          <div data-enter="4" data-from="right"><h3>Hỗ trợ sau khóa học</h3><p>Giải đáp bài tập trọn đời, gợi ý hướng học tiếp và hỗ trợ bảo lưu khi cần tạm nghỉ. Lớp có hỗ trợ cho học viên gặp khó khăn.</p></div>
+        </div>
+        <details id="noi-quy" data-enter="5" data-from="bottom">
+          <summary>Nội quy lớp và điều kiện học thử với giáo viên</summary>
+          <div class="two-col">
+            <ul class="clean">
+              <li>Lớp không cam kết đầu ra nếu bạn nghỉ quá 20% số buổi.</li>
+              <li>Hoàn thành ít nhất 70% bài tập, tích cực tương tác và tự ghi chép vào vở.</li>
+              <li>Nếu có việc đột xuất, hãy báo cho giáo viên trước 20 phút đến 1 giờ.</li>
+            </ul>
+            <ul class="clean">
+              <li>Đóng học phí đầu tháng. Nếu cần đóng muộn, hãy báo trước với giáo viên.</li>
+              <li>Lớp nhóm không hoàn học phí sau khi đã học quá 2 buổi trong tháng.</li>
+              <li>Buổi học thử với giáo viên miễn phí và cần đặt cọc 100.000–200.000 ₫ tùy lớp. Tiền cọc được trừ vào học phí nếu đăng ký hoặc hoàn lại toàn bộ nếu lớp không phù hợp hay có lý do từ phía giáo viên.</li>
+            </ul>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <section class="section tuition" id="hoc-phi" aria-labelledby="tuition-title">
+      <div class="wrap">
+        <div class="section-head" data-enter="1" data-from="left">
+          <p class="eyebrow">Hình thức học</p>
+          <h2 id="tuition-title">Học phí và giáo trình</h2>
+          <p class="section-intro">Mức dưới đây áp dụng cho lớp online. Lớp học trực tiếp cộng thêm 30.000 ₫ mỗi buổi.</p>
+        </div>
+        <div class="two-col">
+          <div class="panel" data-enter="2" data-from="left">
+            <h3>Học phí theo sĩ số</h3>
+            <dl class="price-list">
+              <div><dt>Lớp 1 kèm 1</dt><dd>220.000 ₫ / buổi</dd></div>
+              <div><dt>Lớp 1 kèm 2</dt><dd>120.000 ₫ / người / buổi</dd></div>
+              <div><dt>Lớp 1 kèm 3</dt><dd>100.000 ₫ / người / buổi</dd></div>
+              <div><dt>Lớp 1 kèm 4–5</dt><dd>85.000 ₫ / người / buổi</dd></div>
+            </dl>
+            <p class="note">Học sinh, sinh viên được giảm 20.000 ₫ mỗi buổi.</p>
+          </div>
+          <div class="panel" data-enter="3" data-from="right">
+            <h3>Bạn học với tài liệu nào?</h3>
+            <ul class="clean">
+              <li>Giáo trình Hán ngữ và Giáo trình Chuẩn HSK.</li>
+              <li>Thực hành nghe, nói, đọc, viết và dịch.</li>
+              <li>Luyện theo chủ đề thực tế như hỏi giá, mua sắm, du lịch và giao tiếp văn phòng.</li>
+              <li>Làm quen các dạng đề nếu bạn có mục tiêu thi HSK.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="tuition-goals" data-enter="4" data-from="bottom">
+          <div>
+            <h3>Tiếng Trung sẽ giúp bạn làm gì?</h3>
+            <p>Bạn có thể bắt đầu từ một việc bạn thật sự muốn làm. Mình sẽ cùng bạn chia mục tiêu đó thành những bước vừa sức.</p>
+          </div>
+          <ul>
+            <li><strong>Đi du lịch</strong><span>Tập hỏi đường, gọi món và mua sắm để chủ động hơn trong chuyến đi.</span></li>
+            <li><strong>Dùng trong công việc</strong><span>Tập giới thiệu bản thân, trao đổi lịch hẹn và đọc những tin nhắn đơn giản.</span></li>
+            <li><strong>Lấy chứng chỉ HSK</strong><span>Chọn cấp độ phù hợp, xây nền từ vựng và làm quen từng dạng câu hỏi.</span></li>
+          </ul>
+          <a class="button button-primary" href="#lien-he">Hỏi về lộ trình</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="practice section" id="hoc-thu" aria-labelledby="practice-title">
+      <div class="wrap practice-grid">
+        <div data-enter="1" data-from="left">
+          <p class="eyebrow">Học thử</p>
+          <h2 id="practice-title">Mỗi lần một câu.</h2>
+          <p class="section-intro">Bạn mới học cũng chơi được. Nhìn phiên âm dưới mỗi thẻ, đọc chậm rồi ghép từng từ. Nếu bí, bấm <strong>Giúp mình một bước</strong> để mình gợi ý nhé.</p>
+          <aside class="say-it" id="practice-phrase" data-enter="2" data-from="left">
+            <p class="eyebrow" data-part="label">Một câu dùng ngay</p>
+            <p class="say-han" data-part="han" lang="zh-Hans">你好！</p>
+            <p><span data-part="pinyin" lang="zh-Latn">Nǐ hǎo!</span> <span aria-hidden="true">·</span> <span data-part="meaning">Xin chào!</span></p>
+          </aside>
+          <p class="weather-note" id="weather-note" data-enter="2" data-from="bottom" hidden>
+            <span id="weather-summary" role="status">Đang lấy thời tiết TP.HCM…</span>
+          </p>
+        </div>
+        <div class="quiz" id="quiz" data-enter="3" data-from="right" hidden>
+          <div class="quiz-modes" role="group" aria-label="Kiểu bài tập">
+            <button type="button" data-mode="build" aria-pressed="true">Ghép câu</button>
+            <button type="button" data-mode="choose" aria-pressed="false">Chọn từ</button>
+            <button type="button" data-mode="meaning" aria-pressed="false">Chọn nghĩa</button>
+            <button type="button" data-mode="mixed" aria-pressed="false">Tổng hợp</button>
+          </div>
+          <div class="quiz-content">
+            <div class="quiz-progress">
+              <span id="quiz-step"></span>
+              <div class="quiz-progress-meta">
+                <progress id="quiz-progress" max="3" value="0" aria-label="Số câu đã hoàn thành"></progress>
+                <button class="sound-toggle" id="lesson-sound" type="button" aria-label="Âm thanh bài học" aria-pressed="false" title="Bật âm thanh" hidden>
+                  <span class="sound-glyph" aria-hidden="true"><i></i></span>
+                  <span>Âm thanh</span>
+                </button>
+              </div>
+            </div>
+            <div class="quiz-celebration" id="quiz-celebration" aria-hidden="true"></div>
+            <div id="quiz-stage">
+              <h3 id="quiz-prompt" tabindex="-1"></h3>
+              <div id="quiz-question">
+                <p class="quiz-sentence" id="quiz-sentence" lang="zh-Hans"></p>
+                <p class="quiz-pinyin" id="quiz-pinyin" lang="zh-Latn"></p>
+                <div id="quiz-answer" class="quiz-answer" role="group" aria-label="Các từ đã ghép theo thứ tự" hidden></div>
+                <div id="quiz-options" class="quiz-options" role="group" aria-label="Các lựa chọn"></div>
+              </div>
+              <p id="quiz-feedback" class="quiz-feedback" role="status" aria-atomic="true"></p>
+              <div class="quiz-controls">
+                <button class="text-button" type="button" id="quiz-hint">Giúp mình một bước</button>
+                <button class="button button-primary" type="button" id="quiz-action">Kiểm tra</button>
+              </div>
+              <div class="quiz-invite" id="quiz-invite" hidden>
+                <h4>Từ câu đầu tiên đến cuộc trò chuyện đầu tiên</h4>
+                <p>Bạn đã làm được cả ba câu rồi! Nếu muốn luyện thêm, cứ nhắn mình <strong>“Mình mới bắt đầu và muốn học thử”</strong>. Mình sẽ cùng bạn chọn lớp hợp với mục tiêu và thời gian của bạn.</p>
+                <a class="button button-primary" href="#lien-he">Đăng ký</a>
+                <a class="quiz-invite-link" href="#noi-quy">Điều kiện học thử</a>
+              </div>
+            </div>
+          </div>
+        </div>
+        <noscript><p class="note">Bật JavaScript để chơi. Bạn có thể tập đọc câu <span lang="zh-Hans">你好吗？</span> ngay trên trang này.</p></noscript>
+      </div>
+    </section>
+
+    <section class="contact" id="lien-he" aria-labelledby="contact-title">
+      <div class="wrap contact-inner">
+        <div data-enter="1" data-from="left">
+          <p class="eyebrow">Trò chuyện với Minh Thư</p>
+          <h2 id="contact-title">Mình cùng bắt đầu từ nét chữ đầu tiên nhé.</h2>
+          <div class="contact-story">
+            <p>Mình cũng từng bắt đầu với một trang giấy trắng. Những nét chữ đầu tiên còn nguệch ngoạc, câu chào đầu tiên nói còn bập bẹ. Qua từng buổi luyện, những âm nghe lạ tai dần thành những câu mình dùng mỗi ngày.</p>
+            <p>Nếu bạn đang ở bước đó, cứ nhắn mình nhé. Kể mình nghe bạn muốn học để đi du lịch, đi làm hay thi HSK, và thường rảnh lúc nào. Mình sẽ cùng bạn tìm một bước khởi đầu vừa sức.</p>
+          </div>
+        </div>
+        <div class="contact-message" data-enter="2" data-from="right">
+          <p><strong>Nhắn mình để cùng tìm hiểu</strong></p>
+          <p>Bạn có thể hỏi về cách học, lịch lớp hoặc buổi học thử. Nếu chưa biết nên bắt đầu ở đâu, mình cùng tìm hiểu nhé.</p>
+          <a class="button button-light" href="https://www.facebook.com/share/1FGsVWz2zy/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer">Nhắn mình qua Facebook</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <a class="brand" href="#top"><span class="seal" lang="zh-Hans" aria-hidden="true">明</span><span>Tiếng Trung Minh Thư</span></a>
+      <a href="#top">Về đầu trang</a>
+    </div>
+  </footer>
+</body>
+</html>

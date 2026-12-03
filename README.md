@@ -1,0 +1,21 @@
+﻿# Tiếng Trung Minh Thư
+
+Trang giới thiệu lớp tiếng Trung HSK 1–4 của cô Minh Thư, có phần chọn mục tiêu và trò học thử.
+
+## Cấu trúc
+
+- `index.html` — nội dung trang và bố cục.
+- `assets/css/style.css` — giao diện, màu sắc và quy tắc hiển thị trên thiết bị di động.
+- `assets/css/site-shell.css` — kiểu tab, màu theo mùa và hiệu ứng chúc mừng.
+- `assets/css/experience.css` — trang trí dịp lễ, hiệu ứng xuất hiện và nút âm thanh góc trang.
+- `assets/js/lesson-bank.js` — chín câu mẫu theo chủ đề chào hỏi, sinh hoạt, mua sắm và du lịch. Mỗi câu dùng cho ba kiểu bài.
+- `assets/js/lesson.js` — lời chào theo mục tiêu, đề ngẫu nhiên và chấm tự động khi ghép đủ thẻ.
+- `assets/js/lesson-effects.js` — bật, tắt và phát âm thanh dây gảy của bài học.
+- `assets/js/site-weather.js` — đọc thời tiết TP.HCM từ wttr.is (wttr.in dự phòng), cập nhật khoảng 30 phút một lần khi trang hiển thị. Khi mất kết nối, ánh sáng chuyển theo giờ TP.HCM.
+- `assets/js/site-tabs.js` — chuyển tab, điều hướng bàn phím và căn vị trí liên kết khi thanh đầu trang được ghim.
+- `assets/js/site-theme.js` — chọn màu và câu tiếng Trung theo mùa hoặc ngày lễ, dựa trên giờ Việt Nam. Tết Nguyên đán và Trung thu dùng lịch âm có sẵn của trình duyệt, có thể ghi đè ngày khi lịch Việt Nam khác. Mùng 1 Tết Đinh Mùi dùng ngày 6/2/2027 theo [thông báo của Bộ Nội vụ](https://moha.gov.vn/nghi-quyet-tw4/tin-tuc/thong-bao-lich-nghi-tet-am-lich-quoc-khanh-nam-2027---id19741).
+- `assets/images/teacher-minh-thu-cutout.webp` — ảnh giáo viên đã tách nền, chạy viền bo vàng-kem và tối ưu dung lượng (từ bản gốc `teacher-minh-thu.jpg`).
+
+## Xem trang
+
+Mở `index.html` bằng trình duyệt có bật JavaScript để chơi. Trang không cần cài thêm thư viện hay chạy máy chủ. Lưu HTML, CSS và JavaScript dưới dạng UTF-8 để giữ đúng dấu tiếng Việt và chữ Hán.
