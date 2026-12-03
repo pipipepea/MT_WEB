@@ -63,43 +63,67 @@
     }
   }
 
+  function typeElement(panel, el, startDelay, onFinish) {
+    const fullText = el.dataset.fullText || "";
+    const live = el.querySelector(".typewriter-live");
+    if (!live) {
+      if (onFinish) onFinish();
+      return;
+    }
+
+    const chars = Array.from(fullText);
+    const textNode = document.createTextNode("");
+    const cursor = document.createElement("span");
+    cursor.className = "typewriter-cursor";
+    live.replaceChildren(textNode, cursor);
+
+    const charDelay = chars.length > 160 ? 20 : 24;
+    let index = 0;
+
+    const step = () => {
+      if (panel.hidden) return;
+      if (index >= chars.length) {
+        if (onFinish) {
+          cursor.classList.add("is-done");
+          const gapTimer = window.setTimeout(onFinish, 160);
+          typewriterTimers.push(gapTimer);
+        } else {
+          const doneTimer = window.setTimeout(() => cursor.classList.add("is-done"), 900);
+          typewriterTimers.push(doneTimer);
+        }
+        return;
+      }
+      const ch = chars[index];
+      textNode.textContent += ch;
+      index += 1;
+      const pause = /[.,!?;:…”—]/.test(ch) ? 140 : ch === " " ? 14 : charDelay;
+      const nextTimer = window.setTimeout(step, pause);
+      typewriterTimers.push(nextTimer);
+    };
+
+    const startTimer = window.setTimeout(step, startDelay);
+    typewriterTimers.push(startTimer);
+  }
+
   function playTypewriters(panel) {
     stopTypewriters();
     const targets = [...panel.querySelectorAll("[data-typewriter]")];
-    for (const el of targets) {
-      const fullText = el.dataset.fullText || "";
-      const live = el.querySelector(".typewriter-live");
-      if (!live) continue;
+    const groups = new Map();
 
-      if (reduceMotion.matches) {
-        live.textContent = fullText;
-        continue;
-      }
+    targets.forEach((el, idx) => {
+      const key = el.dataset.typeGroup || el.id || `tw-${idx}`;
+      if (!groups.has(key)) groups.set(key, []);
+      groups.get(key).push(el);
+    });
 
-      const chars = Array.from(fullText);
-      const textNode = document.createTextNode("");
-      const cursor = document.createElement("span");
-      cursor.className = "typewriter-cursor";
-      live.replaceChildren(textNode, cursor);
-
-      let index = 0;
-      const step = () => {
-        if (panel.hidden) return;
-        if (index >= chars.length) {
-          const doneTimer = window.setTimeout(() => cursor.classList.add("is-done"), 1100);
-          typewriterTimers.push(doneTimer);
-          return;
-        }
-        const ch = chars[index];
-        textNode.textContent += ch;
-        index += 1;
-        const pause = /[.,!?;:…”—]/.test(ch) ? 160 : ch === " " ? 18 : 26;
-        const nextTimer = window.setTimeout(step, pause);
-        typewriterTimers.push(nextTimer);
+    for (const items of groups.values()) {
+      items.sort((a, b) => Number(a.dataset.typeOrder || 0) - Number(b.dataset.typeOrder || 0));
+      const runIndex = (pos, initialDelay) => {
+        if (pos >= items.length || panel.hidden) return;
+        const isLast = pos === items.length - 1;
+        typeElement(panel, items[pos], initialDelay, isLast ? null : () => runIndex(pos + 1, 40));
       };
-
-      const startTimer = window.setTimeout(step, 360);
-      typewriterTimers.push(startTimer);
+      runIndex(0, 320);
     }
   }
 
@@ -219,6 +243,7 @@
     nextPanel.hidden = false;
 
     if (afterUnhide) afterUnhide();
+    void nextPanel.offsetHeight;
 
     pendingEntrance = { panel: nextPanel, blocks };
     scheduleEntrance();
@@ -255,11 +280,7 @@
     updateIndicator();
     revealTab();
 
-    if (!prevPanel || reduceMotion.matches) {
-      if (prevPanel) {
-        prevPanel.hidden = true;
-        prevPanel.dataset.panelState = "";
-      }
+    if (!prevPanel) {
       revealNextPanel(nextPanel, direction, token, afterUnhide);
       return;
     }

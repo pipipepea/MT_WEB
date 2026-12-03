@@ -247,7 +247,6 @@ body[data-season="mid-autumn"] .season-motif {
   .tuition-goals ul { grid-template-columns: 1fr; gap: .9rem; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .winter-flakes i, body:is([data-season="new-year"], [data-season="tet"]) .season-label,
-  .music-toggle[aria-pressed="true"] .music-disc { animation: none; }
+  .winter-flakes i, body:is([data-season="new-year"], [data-season="tet"]) .season-label { animation: none; }
   .winter-flakes i { top: var(--snow-depth); opacity: .55; }
 }
