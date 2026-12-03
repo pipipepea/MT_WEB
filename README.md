@@ -11,6 +11,7 @@ Trang giới thiệu lớp tiếng Trung HSK 1–4 của cô Minh Thư, có ph�
 - `assets/js/lesson-bank.js` — chín câu mẫu theo chủ đề chào hỏi, sinh hoạt, mua sắm và du lịch. Mỗi câu dùng cho ba kiểu bài.
 - `assets/js/lesson.js` — lời chào theo mục tiêu, đề ngẫu nhiên và chấm tự động khi ghép đủ thẻ.
 - `assets/js/lesson-effects.js` — bật, tắt và phát âm thanh dây gảy của bài học.
+- `assets/js/site-music.js` — phát nhạc nền giai điệu "Ni Hao" (cổ tranh ngũ cung tổng hợp qua Web Audio API; có thể trỏ `data-audio-src` trên `#bg-music-toggle` tới tệp MP3 riêng nếu muốn).
 - `assets/js/site-weather.js` — đọc thời tiết TP.HCM từ wttr.is (wttr.in dự phòng), cập nhật khoảng 30 phút một lần khi trang hiển thị. Khi mất kết nối, ánh sáng chuyển theo giờ TP.HCM.
 - `assets/js/site-tabs.js` — chuyển tab, điều hướng bàn phím và căn vị trí liên kết khi thanh đầu trang được ghim.
 - `assets/js/site-theme.js` — chọn màu và câu tiếng Trung theo mùa hoặc ngày lễ, dựa trên giờ Việt Nam. Tết Nguyên đán và Trung thu dùng lịch âm có sẵn của trình duyệt, có thể ghi đè ngày khi lịch Việt Nam khác. Mùng 1 Tết Đinh Mùi dùng ngày 6/2/2027 theo [thông báo của Bộ Nội vụ](https://moha.gov.vn/nghi-quyet-tw4/tin-tuc/thong-bao-lich-nghi-tet-am-lich-quoc-khanh-nam-2027---id19741).

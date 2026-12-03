@@ -93,80 +93,113 @@ body[data-season="teachers"] { --season-glow: #f8e3cb; --season-accent: #ca882c;
 
 main[data-tabs-enabled] { overflow-x: clip; min-height: 55vh; }
 main[data-tabs-enabled] > [role="tabpanel"][data-panel-state="enter"] {
-  animation: panel-soft-reveal .34s ease-out both;
+  animation: panel-soft-reveal .36s ease-out both;
 }
 @keyframes panel-soft-reveal {
-  from { opacity: .42; }
+  from { opacity: .48; }
   to { opacity: 1; }
 }
 
 [data-enter] {
   --from-x: 0px;
-  --from-y: 2.8rem;
+  --from-y: 2.2rem;
   --from-tilt: 0deg;
-  --entry-scale: .985;
-  --enter-duration: .78s;
-  --section-delay: .02s;
+  --entry-scale: .988;
+  --enter-duration: .92s;
+  --section-delay: .04s;
 }
 [data-from="left"] {
-  --from-x: -4.2rem;
-  --from-y: .65rem;
-  --from-tilt: -1.35deg;
+  --from-x: -3.4rem;
+  --from-y: .25rem;
+  --from-tilt: 0deg;
+  --entry-scale: .985;
 }
 [data-from="right"] {
-  --from-x: 4.4rem;
-  --from-y: .75rem;
-  --from-tilt: 1.45deg;
+  --from-x: 3.4rem;
+  --from-y: .35rem;
+  --from-tilt: .6deg;
+  --entry-scale: .985;
 }
 [data-from="bottom"] {
   --from-x: 0px;
-  --from-y: 3rem;
-  --from-tilt: .45deg;
+  --from-y: 2.2rem;
+  --from-tilt: 0deg;
+  --entry-scale: .99;
+}
+[data-from="bloom"] {
+  --from-x: 0px;
+  --from-y: 1.2rem;
+  --from-tilt: 0deg;
+  --entry-scale: .962;
+}
+.portrait-stage img[data-from="left"] {
+  --from-x: -4rem;
+  --from-y: .2rem;
+  --entry-scale: .975;
 }
 
-[data-enter="1"] { --section-delay: .02s; --enter-duration: .76s; }
-[data-enter="2"] { --section-delay: .13s; --enter-duration: .86s; }
-[data-enter="3"] { --section-delay: .24s; --enter-duration: .82s; }
-[data-enter="4"] { --section-delay: .32s; --enter-duration: .88s; }
-[data-enter="5"] { --section-delay: .41s; --enter-duration: .80s; }
-[data-enter="6"] { --section-delay: .48s; --enter-duration: .78s; }
-[data-enter="7"] { --section-delay: .55s; --enter-duration: .76s; }
+[data-enter="1"] { --section-delay: .04s; --enter-duration: .88s; }
+[data-enter="2"] { --section-delay: .16s; --enter-duration: .98s; }
+[data-enter="3"] { --section-delay: .30s; --enter-duration: 1.04s; }
+[data-enter="4"] { --section-delay: .44s; --enter-duration: .96s; }
+[data-enter="5"] { --section-delay: .56s; --enter-duration: .98s; }
+[data-enter="6"] { --section-delay: .68s; --enter-duration: .94s; }
+[data-enter="7"] { --section-delay: .78s; --enter-duration: .92s; }
+[data-enter="8"] { --section-delay: .86s; --enter-duration: .90s; }
 
 [data-enter-state="waiting"]:not(:focus-within) {
   opacity: 0;
   transform: translate3d(var(--from-x), var(--from-y), 0) rotate(var(--from-tilt)) scale(var(--entry-scale));
 }
 [data-enter-state="visible"] {
-  animation: edge-enter-in var(--enter-duration) cubic-bezier(.19, 1, .22, 1) var(--section-delay) both;
+  animation: wedding-glide-in var(--enter-duration) cubic-bezier(.22, 1, .36, 1) var(--section-delay) both;
 }
-.phrase-card[data-from="card"][data-enter-state="waiting"]:not(:focus-within) {
+.portrait-stage img[data-enter-state="visible"] {
+  animation-name: portrait-glide-in;
+}
+.phrase-card[data-from="card-up"][data-enter-state="waiting"]:not(:focus-within) {
   opacity: 0;
-  transform: translate3d(4.2rem, -1.2rem, 0) rotate(11deg) scale(.94);
+  transform: translate3d(0, 3.8rem, 0) rotate(7deg) scale(.94);
 }
-.phrase-card[data-from="card"][data-enter-state="visible"] {
-  animation: card-settle-in .82s cubic-bezier(.19, 1, .22, 1) .34s both;
+.phrase-card[data-from="card-up"][data-enter-state="visible"] {
+  animation: card-rise-in 1s cubic-bezier(.22, 1, .36, 1) .54s both;
 }
-@keyframes edge-enter-in {
+@keyframes wedding-glide-in {
   0% {
     opacity: 0;
+    filter: blur(2.5px);
     transform: translate3d(var(--from-x), var(--from-y), 0) rotate(var(--from-tilt)) scale(var(--entry-scale));
   }
   100% {
     opacity: 1;
+    filter: blur(0);
     transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
   }
 }
-@keyframes card-settle-in {
+@keyframes portrait-glide-in {
   0% {
     opacity: 0;
-    transform: translate3d(4.2rem, -1.2rem, 0) rotate(11deg) scale(.94);
-  }
-  72% {
-    opacity: 1;
-    transform: translate3d(-.18rem, .08rem, 0) rotate(3.2deg) scale(1.015);
+    transform: translate3d(var(--from-x), var(--from-y), 0) scale(var(--entry-scale));
   }
   100% {
     opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+@keyframes card-rise-in {
+  0% {
+    opacity: 0;
+    filter: blur(2px);
+    transform: translate3d(0, 3.8rem, 0) rotate(7deg) scale(.94);
+  }
+  74% {
+    opacity: 1;
+    filter: blur(0);
+    transform: translate3d(0, -.14rem, 0) rotate(3.4deg) scale(1.015);
+  }
+  100% {
+    opacity: 1;
+    filter: blur(0);
     transform: translate3d(0, 0, 0) rotate(4deg) scale(1);
   }
 }
@@ -224,9 +257,13 @@ main[data-tabs-enabled] > [role="tabpanel"][data-panel-state="enter"] {
 .quiz-invite h4 { margin: 0 0 .35rem; font: 1.28rem/1.3 var(--heading); font-weight: 650; }
 
 @media (max-width: 45rem) {
-  [data-from="left"] { --from-x: -2.4rem; }
-  [data-from="right"] { --from-x: 2.4rem; }
-  [data-from="bottom"] { --from-y: 2.1rem; }
+  [data-from="left"] { --from-x: -2rem; }
+  [data-from="right"] { --from-x: 2rem; }
+  [data-from="bottom"] { --from-y: 1.65rem; }
+  .portrait-stage img[data-from="left"] { --from-x: -2.5rem; }
+  .phrase-card[data-from="card-up"][data-enter-state="waiting"]:not(:focus-within) {
+    transform: translate3d(0, 2.5rem, 0) rotate(6deg) scale(.95);
+  }
 }
 
 @media (max-width: 42rem) {
@@ -240,7 +277,9 @@ main[data-tabs-enabled] > [role="tabpanel"][data-panel-state="enter"] {
   .site-tab-indicator, .site-tabs > a { transition: none; }
   [data-enter] { --from-y: 0px; --from-x: 0px; --from-tilt: 0deg; --entry-scale: 1; }
   main[data-tabs-enabled] > [role="tabpanel"][data-panel-state="enter"] { animation: fade-in .22s ease-out both; }
-  [data-enter-state="visible"], .phrase-card[data-from="card"][data-enter-state="visible"] {
+  [data-enter-state="visible"],
+  .portrait-stage img[data-enter-state="visible"],
+  .phrase-card[data-from="card-up"][data-enter-state="visible"] {
     animation-name: fade-in;
     animation-duration: .22s;
     animation-delay: 0s;

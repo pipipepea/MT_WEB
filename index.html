@@ -9,11 +9,12 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Noto+Serif:ital,wght@0,400;0,600;0,700;1,400&display=swap">
-  <link rel="stylesheet" href="assets/css/style.css?v=12">
-  <link rel="stylesheet" href="assets/css/site-shell.css?v=16">
-  <link rel="stylesheet" href="assets/css/experience.css?v=15">
-  <script src="assets/js/site-tabs.js?v=16" defer></script>
+  <link rel="stylesheet" href="assets/css/style.css?v=13">
+  <link rel="stylesheet" href="assets/css/site-shell.css?v=17">
+  <link rel="stylesheet" href="assets/css/experience.css?v=16">
+  <script src="assets/js/site-tabs.js?v=17" defer></script>
   <script src="assets/js/site-theme.js?v=7" defer></script>
+  <script src="assets/js/site-music.js?v=1" defer></script>
   <script src="assets/js/lesson-bank.js?v=4" defer></script>
   <script src="assets/js/lesson-effects.js?v=7" defer></script>
   <script src="assets/js/site-weather.js?v=7" defer></script>
@@ -36,6 +37,10 @@
           <span class="season-motif" aria-hidden="true"><i></i><i></i></span>
           <p class="season-label" id="season-label" hidden></p>
         </div>
+        <button class="music-toggle" id="bg-music-toggle" type="button" aria-pressed="false" aria-label="Nhạc nền Ni Hao" title="Phát nhạc nền Ni Hao" hidden>
+          <span class="music-disc" aria-hidden="true"><i>♪</i></span>
+          <span class="music-label">Nhạc · Ni Hao</span>
+        </button>
         <a class="button button-outline header-contact" href="#lien-he">Hỏi lịch học</a>
       </div>
     </div>
@@ -57,32 +62,32 @@
     <div id="trang-chu">
       <section class="hero" aria-labelledby="hero-title">
         <div class="wrap hero-grid">
-          <div class="hero-copy" data-enter="1" data-from="left">
-            <p class="eyebrow">Lớp tiếng Trung cùng Minh Thư</p>
-            <h1 id="hero-title">Tiếng Trung bắt đầu bằng <em>một câu chào.</em></h1>
-            <p class="lead">Từ câu “xin chào” đầu tiên đến lúc tự tin trò chuyện. Bạn có thể học cùng mình để giao tiếp, đi du lịch hoặc chuẩn bị cho kỳ thi HSK 1–4.</p>
-            <div class="actions">
+          <div class="hero-copy">
+            <p class="eyebrow" data-enter="1" data-from="left">Lớp tiếng Trung cùng Minh Thư</p>
+            <h1 id="hero-title" data-enter="2" data-from="bottom">Tiếng Trung bắt đầu bằng <em>một câu chào.</em></h1>
+            <p class="lead" data-enter="3" data-from="bottom">Từ câu “xin chào” đầu tiên đến lúc tự tin trò chuyện. Bạn có thể học cùng mình để giao tiếp, đi du lịch hoặc chuẩn bị cho kỳ thi HSK 1–4.</p>
+            <div class="actions" data-enter="4" data-from="bottom">
               <a class="button button-primary" href="#hoc-thu">Chơi thử 3 câu</a>
               <a class="button button-outline" href="#khoa-hoc">Xem lộ trình</a>
             </div>
-            <p class="hero-note">Lớp cá nhân hoặc nhóm nhỏ <span aria-hidden="true">·</span> Online và trực tiếp</p>
+            <p class="hero-note" data-enter="5" data-from="bottom">Lớp cá nhân hoặc nhóm nhỏ <span aria-hidden="true">·</span> Online và trực tiếp</p>
           </div>
-          <figure class="hero-portrait" data-enter="2" data-from="right">
+          <figure class="hero-portrait" data-enter="2" data-from="bloom">
             <div class="portrait-stage">
-              <img src="assets/images/teacher-minh-thu-cutout.webp?v=2" width="728" height="1222" alt="Minh Thư, giáo viên tiếng Trung" fetchpriority="high">
+              <img src="assets/images/teacher-minh-thu-cutout.webp?v=2" width="728" height="1222" alt="Minh Thư, giáo viên tiếng Trung" fetchpriority="high" data-enter="3" data-from="left">
             </div>
-            <div class="phrase-card" id="season-phrase" data-enter="3" data-from="card">
+            <div class="phrase-card" id="season-phrase" data-enter="5" data-from="card-up">
               <span data-part="han" lang="zh-Hans">你好！</span>
               <span data-part="pinyin" lang="zh-Latn">Nǐ hǎo!</span>
               <span data-part="meaning">Xin chào!</span>
             </div>
-            <figcaption>Nguyễn Thị Minh Thư <span lang="zh-Hans">明书老师</span></figcaption>
+            <figcaption data-enter="6" data-from="bottom">Nguyễn Thị Minh Thư <span lang="zh-Hans">明书老师</span></figcaption>
           </figure>
         </div>
       </section>
 
       <section class="welcome" id="loi-chao" aria-labelledby="welcome-title" hidden>
-        <div class="wrap welcome-grid" data-enter="4" data-from="bottom">
+        <div class="wrap welcome-grid" data-enter="7" data-from="bottom">
           <div>
             <h2 id="welcome-title">Chào bạn, hôm nay bạn muốn học gì?</h2>
             <p id="goal-message" aria-live="polite">Chọn điều bạn muốn làm với tiếng Trung.</p>
@@ -228,7 +233,7 @@
           <p class="eyebrow">Học thử</p>
           <h2 id="practice-title">Mỗi lần một câu.</h2>
           <p class="section-intro">Bạn mới học cũng chơi được. Nhìn phiên âm dưới mỗi thẻ, đọc chậm rồi ghép từng từ. Nếu bí, bấm <strong>Giúp mình một bước</strong> để mình gợi ý nhé.</p>
-          <aside class="say-it" id="practice-phrase" data-enter="2" data-from="left">
+          <aside class="say-it" id="practice-phrase" data-enter="2" data-from="bottom">
             <p class="eyebrow" data-part="label">Một câu dùng ngay</p>
             <p class="say-han" data-part="han" lang="zh-Hans">你好！</p>
             <p><span data-part="pinyin" lang="zh-Latn">Nǐ hǎo!</span> <span aria-hidden="true">·</span> <span data-part="meaning">Xin chào!</span></p>

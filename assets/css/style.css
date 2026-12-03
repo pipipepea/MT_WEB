@@ -138,6 +138,15 @@ nav a:hover, .site-footer a:hover { text-decoration: underline; }
   border: 1px solid #ffd87d45;
   pointer-events: none;
 }
+.portrait-stage::after {
+  content: "";
+  position: absolute;
+  inset: .45rem .45rem 0;
+  border: 1px solid #ffe0944a;
+  border-bottom: 0;
+  border-radius: inherit;
+  pointer-events: none;
+}
 .hero-portrait img {
   position: relative;
   z-index: 1;
