@@ -8,8 +8,8 @@ Trang giới thiệu lớp tiếng Trung HSK 1–4 của cô Minh Thư, có ph�
 - `assets/css/style.css` — giao diện, màu sắc và quy tắc hiển thị trên thiết bị di động.
 - `assets/css/site-shell.css` — kiểu tab, màu theo mùa và hiệu ứng chúc mừng.
 - `assets/css/experience.css` — trang trí dịp lễ, hiệu ứng xuất hiện và nút âm thanh góc trang.
-- `assets/js/lesson-bank.js` — chín câu mẫu theo chủ đề chào hỏi, sinh hoạt, mua sắm và du lịch. Mỗi câu dùng cho ba kiểu bài.
-- `assets/js/lesson.js` — lời chào theo mục tiêu, đề ngẫu nhiên và chấm tự động khi ghép đủ thẻ.
+- `assets/js/lesson-bank.js` — 24 câu giao tiếp HSK 1 theo 6 chủ đề dành cho người mới. Mỗi câu dùng cho đủ các kiểu bài.
+- `assets/js/lesson.js` — trò chơi 5 câu mỗi lượt không trùng lặp, điểm số, chuỗi đúng, phát âm tiếng Trung, hiệu ứng tung hoa toàn màn hình và bảng thành tích cuối lượt.
 - `assets/js/lesson-effects.js` — bật, tắt và phát âm thanh dây gảy của bài học.
 - `assets/js/site-music.js` — phát nhạc nền giai điệu "Ni Hao" (cổ tranh ngũ cung tổng hợp qua Web Audio API; có thể trỏ `data-audio-src` trên `#bg-music-toggle` tới tệp MP3 riêng nếu muốn).
 - `assets/js/site-weather.js` — đọc thời tiết TP.HCM từ wttr.is (wttr.in dự phòng), cập nhật khoảng 30 phút một lần khi trang hiển thị. Khi mất kết nối, ánh sáng chuyển theo giờ TP.HCM.

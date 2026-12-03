@@ -9,16 +9,16 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Noto+Serif:ital,wght@0,400;0,600;0,700;1,400&display=swap">
-  <link rel="stylesheet" href="assets/css/style.css?v=15">
-  <link rel="stylesheet" href="assets/css/site-shell.css?v=19">
-  <link rel="stylesheet" href="assets/css/experience.css?v=18">
+  <link rel="stylesheet" href="assets/css/style.css?v=16">
+  <link rel="stylesheet" href="assets/css/site-shell.css?v=20">
+  <link rel="stylesheet" href="assets/css/experience.css?v=19">
   <script src="assets/js/site-tabs.js?v=19" defer></script>
   <script src="assets/js/site-theme.js?v=8" defer></script>
   <script src="assets/js/site-music.js?v=2" defer></script>
-  <script src="assets/js/lesson-bank.js?v=4" defer></script>
-  <script src="assets/js/lesson-effects.js?v=7" defer></script>
+  <script src="assets/js/lesson-bank.js?v=5" defer></script>
+  <script src="assets/js/lesson-effects.js?v=8" defer></script>
   <script src="assets/js/site-weather.js?v=7" defer></script>
-  <script src="assets/js/lesson.js?v=13" defer></script>
+  <script src="assets/js/lesson.js?v=14" defer></script>
 </head>
 <body id="top">
   <a class="skip-link" href="#main">Đến nội dung chính</a>
@@ -59,7 +59,7 @@
             <h1 id="hero-title" data-enter="2" data-from="left">Tiếng Trung bắt đầu bằng <em>một câu chào.</em></h1>
             <p class="lead" data-typewriter="true">Từ câu “xin chào” đầu tiên đến lúc tự tin trò chuyện. Bạn có thể học cùng mình để giao tiếp, đi du lịch hoặc chuẩn bị cho kỳ thi HSK 1–4.</p>
             <div class="actions" data-enter="3" data-from="left">
-              <a class="button button-primary" href="#hoc-thu">Chơi thử 3 câu</a>
+              <a class="button button-primary" href="#hoc-thu">Chơi thử 5 câu ngay</a>
               <a class="button button-outline" href="#khoa-hoc">Xem lộ trình</a>
             </div>
             <p class="hero-note" data-enter="4" data-from="left">Lớp cá nhân hoặc nhóm nhỏ <span aria-hidden="true">·</span> Online và trực tiếp</p>
@@ -242,22 +242,28 @@
             <button type="button" data-mode="mixed" aria-pressed="false">Tổng hợp</button>
           </div>
           <div class="quiz-content">
+            <div class="quiz-stats" aria-live="polite">
+              <span class="quiz-stat-pill" id="quiz-streak">🔥 Chuỗi 0</span>
+              <span class="quiz-stat-pill" id="quiz-score">⭐ 0 điểm</span>
+            </div>
             <div class="quiz-progress">
               <span id="quiz-step"></span>
               <div class="quiz-progress-meta">
-                <progress id="quiz-progress" max="3" value="0" aria-label="Số câu đã hoàn thành"></progress>
+                <progress id="quiz-progress" max="5" value="0" aria-label="Số câu đã hoàn thành"></progress>
                 <button class="sound-toggle" id="lesson-sound" type="button" aria-label="Âm thanh bài học" aria-pressed="false" title="Bật âm thanh" hidden>
                   <span class="sound-glyph" aria-hidden="true"><i></i></span>
                   <span>Âm thanh</span>
                 </button>
               </div>
             </div>
+            <div class="quiz-float-praise" id="quiz-float-praise" aria-hidden="true"></div>
             <div class="quiz-celebration" id="quiz-celebration" aria-hidden="true"></div>
             <div id="quiz-stage">
               <h3 id="quiz-prompt" tabindex="-1"></h3>
               <div id="quiz-question">
                 <p class="quiz-sentence" id="quiz-sentence" lang="zh-Hans"></p>
                 <p class="quiz-pinyin" id="quiz-pinyin" lang="zh-Latn"></p>
+                <button class="quiz-speak-btn" type="button" id="quiz-speak" hidden>🔊 Nghe đọc mẫu</button>
                 <div id="quiz-answer" class="quiz-answer" role="group" aria-label="Các từ đã ghép theo thứ tự" hidden></div>
                 <div id="quiz-options" class="quiz-options" role="group" aria-label="Các lựa chọn"></div>
               </div>
@@ -267,10 +273,15 @@
                 <button class="button button-primary" type="button" id="quiz-action">Kiểm tra</button>
               </div>
               <div class="quiz-invite" id="quiz-invite" hidden>
-                <h4>Từ câu đầu tiên đến cuộc trò chuyện đầu tiên</h4>
-                <p>Bạn đã làm được cả ba câu rồi! Nếu muốn luyện thêm, cứ nhắn mình <strong>“Mình mới bắt đầu và muốn học thử”</strong>. Mình sẽ cùng bạn chọn lớp hợp với mục tiêu và thời gian của bạn.</p>
-                <a class="button button-primary" href="#lien-he">Đăng ký</a>
-                <a class="quiz-invite-link" href="#noi-quy">Điều kiện học thử</a>
+                <p class="quiz-badge" id="quiz-badge"></p>
+                <h4>Bạn vừa bỏ túi 5 câu tiếng Trung giao tiếp!</h4>
+                <p id="quiz-summary"></p>
+                <ul class="quiz-recap" id="quiz-recap"></ul>
+                <div class="quiz-invite-actions">
+                  <a class="button button-primary" href="https://www.facebook.com/share/1FGsVWz2zy/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer">Nhận lộ trình &amp; học thử miễn phí</a>
+                  <button class="button button-outline" type="button" id="quiz-copy-msg">Chép tin nhắn gửi cô</button>
+                  <a class="quiz-invite-link" href="#noi-quy">Xem điều kiện học thử</a>
+                </div>
               </div>
             </div>
           </div>
