@@ -70,8 +70,10 @@
     const scene = findScene(new Date());
     const [label, han, pinyin, meaning] = scene.phrase;
     document.body.dataset.season = scene.skin;
-    currentSeason.textContent = scene.banner ?? (scene.offset > 0 ? `Sắp tới · ${label}` : label);
-    currentSeason.hidden = false;
+    if (currentSeason) {
+      currentSeason.textContent = scene.banner ?? (scene.offset > 0 ? `Sắp tới · ${label}` : label);
+      currentSeason.hidden = false;
+    }
     for (const area of phraseAreas) {
       area.querySelector('[data-part="han"]').textContent = han;
       area.querySelector('[data-part="pinyin"]').textContent = pinyin;

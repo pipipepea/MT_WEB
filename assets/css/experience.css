@@ -163,35 +163,40 @@ body[data-season="mid-autumn"] .season-motif {
 .sound-toggle[aria-pressed="false"] .sound-glyph i { display: none; }
 
 .music-toggle {
+  position: fixed;
+  z-index: 6;
+  left: max(1rem, env(safe-area-inset-left));
+  bottom: max(1rem, env(safe-area-inset-bottom));
   display: inline-flex;
   align-items: center;
   gap: .45rem;
-  min-height: 2.35rem;
-  padding: .24rem .78rem .24rem .3rem;
-  border: 1px solid #dfb053;
+  min-height: 2.5rem;
+  padding: .28rem .85rem .28rem .34rem;
+  border: 1px solid #e6b34e;
   border-radius: 2rem;
-  background: #fff6df;
-  color: #7a1616;
+  background: linear-gradient(135deg, #6e1416, #8f1d1d);
+  color: #ffefc2;
   font-size: .8125rem;
   font-weight: 650;
   white-space: nowrap;
+  box-shadow: 0 .4rem 1.25rem #3d090a4d;
   transition: background-color .22s ease, border-color .22s ease, box-shadow .22s ease, transform .22s ease;
 }
-.music-toggle:hover { background: #ffebc1; border-color: #c88718; transform: translateY(-1px); }
+.music-toggle:hover { background: linear-gradient(135deg, #83181a, #a62420); border-color: #ffd57a; transform: translateY(-1px); }
 .music-disc {
   flex: none;
   display: grid;
   place-items: center;
-  width: 1.7rem;
-  height: 1.7rem;
+  width: 1.75rem;
+  height: 1.75rem;
   border-radius: 50%;
   background: radial-gradient(circle at 35% 35%, #ffe69a, #d18c1d);
   color: #6b1113;
   box-shadow: inset 0 0 0 1px #fff3c785;
 }
-.music-disc i { font-style: normal; font-size: .9rem; line-height: 1; }
+.music-disc i { font-style: normal; font-size: .92rem; line-height: 1; }
 .music-toggle[aria-pressed="true"] {
-  box-shadow: 0 0 0 2px #f6ca6c45;
+  box-shadow: 0 0 0 2px #f6ca6c55, 0 .45rem 1.35rem #420b0d59;
 }
 .music-toggle[aria-pressed="true"] .music-disc {
   animation: disc-spin 7s linear infinite;
@@ -199,17 +204,18 @@ body[data-season="mid-autumn"] .season-motif {
 @keyframes disc-spin {
   to { transform: rotate(360deg); }
 }
-body[data-season="christmas"] .music-toggle {
-  background: #5e1214;
-  border-color: #e6b34e;
-  color: #ffefc2;
+@media (max-width: 94rem) {
+  .site-footer { padding-bottom: 4.25rem; }
 }
-body[data-season="christmas"] .music-toggle:hover { background: #75181a; }
-body[data-season="christmas"] .music-toggle[aria-pressed="true"] {
-  background: #7d191b;
-  box-shadow: 0 0 .85rem #f4c45c52;
+@media (max-width: 36rem) {
+  .music-toggle {
+    width: 2.85rem;
+    height: 2.85rem;
+    padding: 0;
+    justify-content: center;
+  }
+  .music-label { display: none; }
 }
-body[data-season="christmas"] .header-inner .music-toggle:focus-visible { outline-color: #ffedc4; }
 
 .weather-note { display: flex; flex-wrap: wrap; align-items: baseline; gap: .2rem .65rem; margin-top: 1rem; color: var(--muted); font-size: .875rem; }
 .practice[data-light="day"][data-sky="overcast"] { --scene-glow: #f2dfc4; }
@@ -231,14 +237,10 @@ body[data-season="christmas"] .header-inner .music-toggle:focus-visible { outlin
 .contact-message .button { width: 100%; }
 
 @media (max-width: 42rem) {
-  :root { scroll-padding-top: var(--site-header-height, 11rem); }
+  :root { scroll-padding-top: var(--site-header-height, 8.25rem); }
   .header-contact { grid-column: 2; grid-row: 1; }
-  .season-display { grid-column: 1; grid-row: 2; justify-self: start; }
-  .music-toggle { grid-column: 2; grid-row: 2; justify-self: end; }
-  .season-display .season-label { align-self: center; }
-  .season-motif { scale: .86; transform-origin: left center; }
   .contact-inner { grid-template-columns: 1fr; }
-  body[data-season="christmas"] .season-snow { height: 6.3rem; }
+  body[data-season="christmas"] .season-snow { height: 5rem; }
   .winter-landscape { left: auto; right: 3.6rem; opacity: .62; }
 }
 @media (max-width: 37rem) {

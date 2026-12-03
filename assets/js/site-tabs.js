@@ -10,15 +10,98 @@
   if (panels.some(panel => !panel)) return;
 
   let selected = -1;
+  let transitionToken = 0;
+  let leaveTimer;
   let entranceFrame;
   let entranceFallbackTimer;
   let pendingEntrance;
   let sectionObserver;
+  let typewriterTimers = [];
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   const root = document.documentElement;
   tablist.setAttribute("role", "tablist");
   tablist.setAttribute("aria-label", "Các mục của lớp tiếng Trung");
   main.dataset.tabsEnabled = "true";
+
+  // Initialize typewriter blocks once with a hidden ghost copy to prevent layout shift.
+  const typewriterElements = [...main.querySelectorAll("[data-typewriter]")];
+  for (const el of typewriterElements) {
+    const fullText = el.textContent.trim();
+    el.dataset.fullText = fullText;
+
+    const wrap = document.createElement("span");
+    wrap.className = "typewriter-wrap";
+    wrap.setAttribute("aria-hidden", "true");
+
+    const ghost = document.createElement("span");
+    ghost.className = "typewriter-ghost";
+    ghost.textContent = fullText;
+
+    const live = document.createElement("span");
+    live.className = "typewriter-live";
+
+    const sr = document.createElement("span");
+    sr.className = "sr-only";
+    sr.textContent = fullText;
+
+    wrap.append(ghost, live);
+    el.replaceChildren(wrap, sr);
+  }
+
+  function stopTypewriters() {
+    for (const id of typewriterTimers) {
+      window.clearTimeout(id);
+    }
+    typewriterTimers = [];
+  }
+
+  function resetTypewriters(panel) {
+    stopTypewriters();
+    for (const el of panel.querySelectorAll("[data-typewriter]")) {
+      const live = el.querySelector(".typewriter-live");
+      if (live) live.replaceChildren();
+    }
+  }
+
+  function playTypewriters(panel) {
+    stopTypewriters();
+    const targets = [...panel.querySelectorAll("[data-typewriter]")];
+    for (const el of targets) {
+      const fullText = el.dataset.fullText || "";
+      const live = el.querySelector(".typewriter-live");
+      if (!live) continue;
+
+      if (reduceMotion.matches) {
+        live.textContent = fullText;
+        continue;
+      }
+
+      const chars = Array.from(fullText);
+      const textNode = document.createTextNode("");
+      const cursor = document.createElement("span");
+      cursor.className = "typewriter-cursor";
+      live.replaceChildren(textNode, cursor);
+
+      let index = 0;
+      const step = () => {
+        if (panel.hidden) return;
+        if (index >= chars.length) {
+          const doneTimer = window.setTimeout(() => cursor.classList.add("is-done"), 1100);
+          typewriterTimers.push(doneTimer);
+          return;
+        }
+        const ch = chars[index];
+        textNode.textContent += ch;
+        index += 1;
+        const pause = /[.,!?;:…”—]/.test(ch) ? 160 : ch === " " ? 18 : 26;
+        const nextTimer = window.setTimeout(step, pause);
+        typewriterTimers.push(nextTimer);
+      };
+
+      const startTimer = window.setTimeout(step, 360);
+      typewriterTimers.push(startTimer);
+    }
+  }
 
   function updateHeaderOffset() {
     root.style.setProperty("--site-header-height", `${header.offsetHeight}px`);
@@ -108,50 +191,86 @@
   function scheduleEntrance() {
     if (!pendingEntrance || document.hidden) return;
     window.cancelAnimationFrame(entranceFrame);
-    // Give the browser one frame to commit the panel and clear previous animations.
     entranceFrame = window.requestAnimationFrame(() => {
-      entranceFrame = window.requestAnimationFrame(() => {
-        if (!pendingEntrance || document.hidden) return;
-        const blocks = pendingEntrance;
-        pendingEntrance = null;
+      if (!pendingEntrance || document.hidden) return;
+      const { panel, blocks } = pendingEntrance;
+      pendingEntrance = null;
+      if (!panel.hidden) {
+        panel.dataset.panelState = "enter";
         if (blocks.length) animateVisibleBlocks(blocks);
-      });
+        playTypewriters(panel);
+      }
     });
   }
 
-  function playEntrance(panel) {
+  function revealNextPanel(nextPanel, direction, token, afterUnhide) {
+    if (token !== transitionToken) return;
     window.cancelAnimationFrame(entranceFrame);
     window.clearTimeout(entranceFallbackTimer);
     sectionObserver?.disconnect();
     sectionObserver = null;
-    const blocks = [...panel.querySelectorAll("[data-enter]")];
+
+    const blocks = [...nextPanel.querySelectorAll("[data-enter]")];
     blocks.forEach(block => { block.dataset.enterState = "waiting"; });
-    pendingEntrance = blocks;
+    resetTypewriters(nextPanel);
+
+    nextPanel.dataset.panelDirection = direction;
+    nextPanel.dataset.panelState = "preparing";
+    nextPanel.hidden = false;
+
+    if (afterUnhide) afterUnhide();
+
+    pendingEntrance = { panel: nextPanel, blocks };
     scheduleEntrance();
   }
 
-  function playPanelMotion(panel, direction) {
-    panel.dataset.panelDirection = direction;
-    panel.dataset.panelState = "";
-    window.requestAnimationFrame(() => {
-      if (!panel.hidden) panel.dataset.panelState = "enter";
-    });
-  }
+  function showPanel(index, afterUnhide) {
+    if (index === selected) {
+      if (afterUnhide) afterUnhide();
+      return;
+    }
 
-  function showPanel(index) {
-    if (index === selected) return;
-    const direction = selected < 0 || index > selected ? "right" : "left";
+    const prevIndex = selected;
+    const prevPanel = prevIndex >= 0 ? panels[prevIndex] : null;
+    const nextPanel = panels[index];
+    const direction = prevIndex < 0 || index > prevIndex ? "right" : "left";
+
+    transitionToken += 1;
+    const token = transitionToken;
+    window.clearTimeout(leaveTimer);
+    window.cancelAnimationFrame(entranceFrame);
+    stopTypewriters();
+
     selected = index;
     tabs.forEach((tab, position) => {
       const active = position === selected;
       tab.setAttribute("aria-selected", String(active));
       tab.tabIndex = active ? 0 : -1;
-      panels[position].hidden = !active;
+      if (position !== prevIndex && position !== selected) {
+        panels[position].hidden = true;
+        panels[position].dataset.panelState = "";
+      }
     });
-    playPanelMotion(panels[selected], direction);
-    playEntrance(panels[selected]);
+
     updateIndicator();
     revealTab();
+
+    if (!prevPanel || reduceMotion.matches) {
+      if (prevPanel) {
+        prevPanel.hidden = true;
+        prevPanel.dataset.panelState = "";
+      }
+      revealNextPanel(nextPanel, direction, token, afterUnhide);
+      return;
+    }
+
+    prevPanel.dataset.panelState = "leave";
+    leaveTimer = window.setTimeout(() => {
+      if (token !== transitionToken) return;
+      prevPanel.hidden = true;
+      prevPanel.dataset.panelState = "";
+      revealNextPanel(nextPanel, direction, token, afterUnhide);
+    }, 180);
   }
 
   function destination(hash) {
@@ -189,11 +308,12 @@
       if (selected < 0) showPanel(0);
       return;
     }
-    showPanel(route.index);
-    if (route.target && route.target !== panels[route.index] && route.target.id !== "top") {
-      if (route.target.tagName === "DETAILS") route.target.open = true;
-      if (initial) window.requestAnimationFrame(() => route.target.scrollIntoView({ block: "start", behavior: "instant" }));
-    }
+    showPanel(route.index, () => {
+      if (route.target && route.target !== panels[route.index] && route.target.id !== "top") {
+        if (route.target.tagName === "DETAILS") route.target.open = true;
+        if (initial) window.requestAnimationFrame(() => route.target.scrollIntoView({ block: "start", behavior: "instant" }));
+      }
+    });
   }
 
   document.addEventListener("click", event => {
@@ -204,19 +324,21 @@
     if (!route) return;
 
     event.preventDefault();
-    if (tablist.contains(link) && route.index === selected) {
-      playPanelMotion(panels[selected], "right");
-      playEntrance(panels[selected]);
+    const isTabClick = tablist.contains(link);
+    const afterUnhide = isTabClick
+      ? () => {
+          link.focus({ preventScroll: true });
+          window.scrollTo({ top: 0, behavior: "instant" });
+        }
+      : () => moveToTarget(route.target, route.index);
+
+    if (isTabClick && route.index === selected) {
+      transitionToken += 1;
+      revealNextPanel(panels[selected], "right", transitionToken, afterUnhide);
     } else {
-      showPanel(route.index);
+      showPanel(route.index, afterUnhide);
     }
     updateAddress(link.hash);
-    if (tablist.contains(link)) {
-      link.focus({ preventScroll: true });
-      window.scrollTo({ top: 0, behavior: "instant" });
-    } else {
-      moveToTarget(route.target, route.index);
-    }
   });
 
   tablist.addEventListener("keydown", event => {
@@ -236,10 +358,11 @@
     if (!Object.hasOwn(positions, event.key)) return;
     event.preventDefault();
     const index = positions[event.key];
-    showPanel(index);
-    tabs[index].focus({ preventScroll: true });
+    showPanel(index, () => {
+      tabs[index].focus({ preventScroll: true });
+      if (index !== current) window.scrollTo({ top: 0, behavior: "instant" });
+    });
     updateAddress(tabs[index].hash, true);
-    if (index !== current) window.scrollTo({ top: 0, behavior: "instant" });
   });
 
   tablist.addEventListener("scroll", updateTabOverflow, { passive: true });
