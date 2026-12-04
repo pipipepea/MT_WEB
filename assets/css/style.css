@@ -97,8 +97,18 @@ nav a:hover, .site-footer a:hover { text-decoration: underline; }
 .button-light { background: #fff3d2; color: #7a1616; box-shadow: 0 .35rem 1rem #34080833; }
 .button-light:hover { background: #ffffff; transform: translateY(-1px); }
 
-.hero { padding-block: clamp(2.5rem, 5.5vw, 4.75rem); overflow-x: clip; }
-.hero-grid { display: grid; grid-template-columns: 1.12fr 1fr; align-items: center; gap: clamp(2.2rem, 6.5vw, 6rem); }
+.hero { position: relative; isolation: isolate; padding-block: clamp(2.5rem, 5.5vw, 4.75rem); overflow-x: clip; }
+.hero-calligraphy-bg {
+  position: absolute;
+  inset: 0 0 auto;
+  height: clamp(11rem, 23vw, 15.5rem);
+  background: url("../images/china-top-wall.svg") center top / cover no-repeat;
+  opacity: .22;
+  pointer-events: none;
+  -webkit-mask-image: linear-gradient(to bottom, #000 48%, transparent);
+  mask-image: linear-gradient(to bottom, #000 48%, transparent);
+}
+.hero-grid { position: relative; z-index: 1; display: grid; grid-template-columns: 1.12fr 1fr; align-items: center; gap: clamp(2.2rem, 6.5vw, 6rem); }
 .hero h1 { max-width: 10.6em; font-size: clamp(2.7rem, 6.1vw, 5.1rem); letter-spacing: -.04em; line-height: 1.12; }
 .hero h1 em { color: var(--red); font-weight: inherit; }
 .lead { color: var(--muted); max-width: 32rem; margin-top: 1.25rem; font-size: clamp(1rem, 1.7vw, 1.16rem); }
@@ -139,6 +149,27 @@ nav a:hover, .site-footer a:hover { text-decoration: underline; }
   border-radius: 48% 48% .95rem .95rem / 29% 29% .95rem .95rem;
   padding: .5rem .5rem 0;
   box-shadow: 0 1.25rem 2.75rem #5c14122b;
+}
+.arch-ornament {
+  position: absolute;
+  left: 50%;
+  top: -.78rem;
+  transform: translateX(-50%);
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: .18rem .6rem;
+  border-radius: 2rem;
+  border: 1px solid #e6b34e;
+  background: linear-gradient(135deg, #741515, #9c201d);
+  box-shadow: 0 .28rem .75rem #420b0d38;
+}
+.cn-divider {
+  display: flex;
+  align-items: center;
+  margin-top: 1.15rem;
+  color: var(--red);
 }
 .portrait-stage {
   position: relative;
@@ -514,6 +545,50 @@ summary { cursor: pointer; font-weight: 650; padding: .4rem 0; }
 .contact-inner { display: flex; justify-content: space-between; gap: 1.15rem 2rem; align-items: center; }
 .contact p:last-child { margin-top: .65rem; color: #fff2e6; }
 .site-footer { padding-block: .75rem; border-top: 1px solid var(--line); background: var(--paper); }
+.scroll-tab-cue {
+  padding: .95rem 1rem .4rem;
+  text-align: center;
+  background: var(--paper);
+}
+.scroll-tab-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+  padding: .42rem 1.05rem;
+  border: 1px solid #d9b676;
+  border-radius: 2rem;
+  background: #fff9ea;
+  color: #7a1616;
+  font-size: .875rem;
+  font-weight: 650;
+  transition: background-color .18s ease, border-color .18s ease, transform .18s ease;
+}
+.scroll-tab-btn:hover { background: #fbe8ba; border-color: var(--gold); transform: translateY(-1px); }
+.china-bottom-panorama {
+  background: var(--paper);
+  overflow: hidden;
+  line-height: 0;
+}
+.china-bottom-panorama img {
+  width: 100%;
+  height: clamp(5.2rem, 11vw, 9.2rem);
+  object-fit: cover;
+  object-position: center bottom;
+}
+.teacher-details, .quiz, .contact-message {
+  background-image:
+    linear-gradient(#e5b34f99, #e5b34f99), linear-gradient(#e5b34f99, #e5b34f99),
+    linear-gradient(#e5b34f99, #e5b34f99), linear-gradient(#e5b34f99, #e5b34f99),
+    linear-gradient(#e5b34f99, #e5b34f99), linear-gradient(#e5b34f99, #e5b34f99),
+    linear-gradient(#e5b34f99, #e5b34f99), linear-gradient(#e5b34f99, #e5b34f99);
+  background-size: 16px 2px, 2px 16px, 16px 2px, 2px 16px, 16px 2px, 2px 16px, 16px 2px, 2px 16px;
+  background-position:
+    10px 10px, 10px 10px,
+    calc(100% - 10px) 10px, calc(100% - 10px) 10px,
+    10px calc(100% - 10px), 10px calc(100% - 10px),
+    calc(100% - 10px) calc(100% - 10px), calc(100% - 10px) calc(100% - 10px);
+  background-repeat: no-repeat;
+}
 .site-footer .brand { font-size: .9rem; }
 .site-footer .seal { font-size: 1rem; flex-basis: 2rem; width: 2rem; height: 2rem; }
 .site-footer a { white-space: nowrap; }

@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 220" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="topMist" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f7d688" stop-opacity=".28"/>
+      <stop offset="70%" stop-color="#d89234" stop-opacity=".14"/>
+      <stop offset="100%" stop-color="#d89234" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="topRidge" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#e3a946" stop-opacity=".18"/>
+      <stop offset="50%" stop-color="#ffe29c" stop-opacity=".42"/>
+      <stop offset="100%" stop-color="#e3a946" stop-opacity=".16"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Distant ink-wash mountain layers -->
+  <path d="M0 175 Q140 105 290 142 T590 112 T920 132 T1220 96 L1440 138 L1440 220 L0 220 Z" fill="url(#topMist)"/>
+  <path d="M0 198 Q180 136 370 162 T760 128 T1110 154 T1440 124 L1440 220 L0 220 Z" fill="#8f291c" fill-opacity=".16"/>
+
+  <!-- Brushstroke calligraphy sweeps -->
+  <path d="M70 52 Q260 22 465 44 T890 36 T1360 48" fill="none" stroke="#ffd982" stroke-opacity=".28" stroke-width="2" stroke-linecap="round"/>
+  <path d="M180 192 Q540 168 880 186 T1320 174" fill="none" stroke="#ffd982" stroke-opacity=".22" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="14 8"/>
+
+  <!-- Great Wall winding across mountain ridge -->
+  <path d="M40 186 Q210 140 360 156 Q510 170 675 112 Q840 60 1030 116 Q1210 168 1405 118" fill="none" stroke="url(#topRidge)" stroke-width="9" stroke-linecap="round"/>
+  <path d="M40 182 Q210 136 360 152 Q510 166 675 108 Q840 56 1030 112 Q1210 164 1405 114" fill="none" stroke="#ffe5a3" stroke-opacity=".55" stroke-width="2.2" stroke-dasharray="9 6"/>
+  <path d="M40 191 Q210 145 360 161 Q510 175 675 117 Q840 65 1030 121 Q1210 173 1405 123" fill="none" stroke="#f0b650" stroke-opacity=".42" stroke-width="1.5"/>
+
+  <!-- Beacon Watchtower 1 (Left) -->
+  <g transform="translate(342 126)" fill="#ffe096" fill-opacity=".52">
+    <path d="M2 28 L5 10 L31 10 L34 28 Z"/>
+    <path d="M0 10 L0 4 L7 4 L7 8 L14 8 L14 4 L22 4 L22 8 L29 8 L29 4 L36 4 L36 10 Z"/>
+    <rect x="13" y="15" width="4" height="6" rx="1" fill="#6b1113" fill-opacity=".6"/>
+    <rect x="20" y="15" width="4" height="6" rx="1" fill="#6b1113" fill-opacity=".6"/>
+  </g>
+
+  <!-- Beacon Watchtower 2 (Center Peak) -->
+  <g transform="translate(730 58)" fill="#ffe5a6" fill-opacity=".62">
+    <path d="M3 34 L7 12 L37 12 L41 34 Z"/>
+    <path d="M1 12 L1 5 L9 5 L9 9 L17 9 L17 5 L27 5 L27 9 L35 9 L35 5 L43 5 L43 12 Z"/>
+    <rect x="14" y="18" width="5" height="7" rx="1" fill="#6b1113" fill-opacity=".6"/>
+    <rect x="25" y="18" width="5" height="7" rx="1" fill="#6b1113" fill-opacity=".6"/>
+  </g>
+
+  <!-- Beacon Watchtower 3 (Right) -->
+  <g transform="translate(1152 110)" fill="#ffe096" fill-opacity=".52">
+    <path d="M2 28 L5 10 L31 10 L34 28 Z"/>
+    <path d="M0 10 L0 4 L7 4 L7 8 L14 8 L14 4 L22 4 L22 8 L29 8 L29 4 L36 4 L36 10 Z"/>
+    <rect x="13" y="15" width="4" height="6" rx="1" fill="#6b1113" fill-opacity=".6"/>
+    <rect x="20" y="15" width="4" height="6" rx="1" fill="#6b1113" fill-opacity=".6"/>
+  </g>
+
+  <!-- Auspicious Xiangyun Clouds -->
+  <g fill="none" stroke="#ffe5a3" stroke-opacity=".46" stroke-width="2" stroke-linecap="round">
+    <path d="M140 76 c16 0 24-10 38-10 12 0 18 8 18 14 0 8-8 12-16 12 H118 c-8 0-12-5-12-9 0-6 6-9 13-7"/>
+    <path d="M965 54 c14 0 21-9 34-9 11 0 16 7 16 12 0 7-7 11-14 11 H948 c-7 0-11-4-11-8 0-5 5-8 11-6"/>
+    <path d="M1265 68 c15 0 22-9 36-9 11 0 17 7 17 13 0 7-7 11-15 11 H1245 c-7 0-11-4-11-8 0-5 5-8 12-6"/>
+  </g>
+</svg>

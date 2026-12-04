@@ -9,6 +9,8 @@
   const panels = tabs.map(tab => document.querySelector(tab.hash));
   if (panels.some(panel => !panel)) return;
 
+  const scrollCueWrap = document.querySelector("#scroll-tab-cue");
+  const scrollCueBtn = document.querySelector("#scroll-tab-next");
   let selected = -1;
   let transitionToken = 0;
   let leaveTimer;
@@ -17,6 +19,9 @@
   let pendingEntrance;
   let sectionObserver;
   let typewriterTimers = [];
+  let wheelAccum = 0;
+  let wheelResetTimer;
+  let wheelCooldownUntil = 0;
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   const root = document.documentElement;
   tablist.setAttribute("role", "tablist");
@@ -77,7 +82,7 @@
     cursor.className = "typewriter-cursor";
     live.replaceChildren(textNode, cursor);
 
-    const charDelay = chars.length > 160 ? 20 : 24;
+    const charDelay = chars.length > 160 ? 9 : 11;
     let index = 0;
 
     const step = () => {
@@ -85,10 +90,10 @@
       if (index >= chars.length) {
         if (onFinish) {
           cursor.classList.add("is-done");
-          const gapTimer = window.setTimeout(onFinish, 160);
+          const gapTimer = window.setTimeout(onFinish, 75);
           typewriterTimers.push(gapTimer);
         } else {
-          const doneTimer = window.setTimeout(() => cursor.classList.add("is-done"), 900);
+          const doneTimer = window.setTimeout(() => cursor.classList.add("is-done"), 550);
           typewriterTimers.push(doneTimer);
         }
         return;
@@ -96,7 +101,7 @@
       const ch = chars[index];
       textNode.textContent += ch;
       index += 1;
-      const pause = /[.,!?;:…”—]/.test(ch) ? 140 : ch === " " ? 14 : charDelay;
+      const pause = /[.,!?;:…”—]/.test(ch) ? 65 : ch === " " ? 6 : charDelay;
       const nextTimer = window.setTimeout(step, pause);
       typewriterTimers.push(nextTimer);
     };
@@ -121,9 +126,9 @@
       const runIndex = (pos, initialDelay) => {
         if (pos >= items.length || panel.hidden) return;
         const isLast = pos === items.length - 1;
-        typeElement(panel, items[pos], initialDelay, isLast ? null : () => runIndex(pos + 1, 40));
+        typeElement(panel, items[pos], initialDelay, isLast ? null : () => runIndex(pos + 1, 30));
       };
-      runIndex(0, 320);
+      runIndex(0, 140);
     }
   }
 
@@ -279,20 +284,52 @@
 
     updateIndicator();
     revealTab();
+    updateScrollCue();
 
     if (!prevPanel) {
       revealNextPanel(nextPanel, direction, token, afterUnhide);
       return;
     }
 
+    prevPanel.dataset.panelDirection = direction;
     prevPanel.dataset.panelState = "leave";
     leaveTimer = window.setTimeout(() => {
       if (token !== transitionToken) return;
       prevPanel.hidden = true;
       prevPanel.dataset.panelState = "";
       revealNextPanel(nextPanel, direction, token, afterUnhide);
-    }, 180);
+    }, 135);
   }
+
+  function updateScrollCue() {
+    if (!scrollCueWrap || !scrollCueBtn) return;
+    if (selected < 0) {
+      scrollCueWrap.hidden = true;
+      return;
+    }
+    scrollCueWrap.hidden = false;
+    if (selected < tabs.length - 1) {
+      scrollCueBtn.textContent = `Cuộn xuống để sang: ${tabs[selected + 1].textContent} →`;
+      scrollCueBtn.dataset.nextIndex = String(selected + 1);
+    } else {
+      scrollCueBtn.textContent = `← Cuộn lên đầu trang để quay lại ${tabs[selected - 1].textContent}`;
+      scrollCueBtn.dataset.nextIndex = String(selected - 1);
+    }
+  }
+
+  function switchByWheel(nextIndex) {
+    if (nextIndex < 0 || nextIndex >= panels.length || nextIndex === selected) return;
+    showPanel(nextIndex, () => window.scrollTo({ top: 0, behavior: "instant" }));
+    updateAddress(tabs[nextIndex].hash, true);
+  }
+
+  scrollCueBtn?.addEventListener("click", () => {
+    const nextIndex = Number(scrollCueBtn.dataset.nextIndex);
+    if (Number.isInteger(nextIndex)) {
+      wheelCooldownUntil = Date.now() + 650;
+      switchByWheel(nextIndex);
+    }
+  });
 
   function destination(hash) {
     const target = document.getElementById(hash.slice(1));
@@ -387,6 +424,38 @@
   });
 
   tablist.addEventListener("scroll", updateTabOverflow, { passive: true });
+  window.addEventListener("wheel", event => {
+    if (Date.now() < wheelCooldownUntil) return;
+    if (Math.abs(event.deltaX) > Math.abs(event.deltaY)) return;
+    if (event.target instanceof Element && event.target.closest("#site-tabs")) return;
+
+    const doc = document.documentElement;
+    const atBottom = window.scrollY + window.innerHeight >= doc.scrollHeight - 8;
+    const atTop = window.scrollY <= 8;
+
+    window.clearTimeout(wheelResetTimer);
+    wheelResetTimer = window.setTimeout(() => { wheelAccum = 0; }, 240);
+
+    if (event.deltaY > 0 && atBottom && selected < panels.length - 1) {
+      if (wheelAccum < 0) wheelAccum = 0;
+      wheelAccum += event.deltaY;
+      if (wheelAccum >= 95) {
+        wheelAccum = 0;
+        wheelCooldownUntil = Date.now() + 850;
+        switchByWheel(selected + 1);
+      }
+    } else if (event.deltaY < 0 && atTop && selected > 0) {
+      if (wheelAccum > 0) wheelAccum = 0;
+      wheelAccum += event.deltaY;
+      if (wheelAccum <= -95) {
+        wheelAccum = 0;
+        wheelCooldownUntil = Date.now() + 850;
+        switchByWheel(selected - 1);
+      }
+    } else {
+      wheelAccum = 0;
+    }
+  }, { passive: true });
   window.addEventListener("hashchange", () => syncAddress());
   window.addEventListener("popstate", () => syncAddress());
   window.addEventListener("resize", () => { updateHeaderOffset(); updateIndicator(); revealTab(); });

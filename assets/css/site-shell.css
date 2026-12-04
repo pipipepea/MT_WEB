@@ -92,23 +92,25 @@ body[data-season="teachers"] { --season-glow: #f8e3cb; --season-accent: #ca882c;
 }
 
 main[data-tabs-enabled] { overflow-x: clip; min-height: 55vh; }
+main[data-tabs-enabled] > [role="tabpanel"][data-panel-direction="right"] { --leave-x: -2.2rem; --enter-x: 1.6rem; }
+main[data-tabs-enabled] > [role="tabpanel"][data-panel-direction="left"] { --leave-x: 2.2rem; --enter-x: -1.6rem; }
 main[data-tabs-enabled] > [role="tabpanel"][data-panel-state="leave"] {
   pointer-events: none;
-  animation: panel-soft-leave .18s ease-out forwards;
+  animation: panel-soft-leave .135s ease-out forwards;
 }
 main[data-tabs-enabled] > [role="tabpanel"][data-panel-state="preparing"] {
   opacity: 0;
 }
 main[data-tabs-enabled] > [role="tabpanel"][data-panel-state="enter"] {
-  animation: panel-soft-enter .42s cubic-bezier(.22, 1, .36, 1) both;
+  animation: panel-soft-enter .32s cubic-bezier(.22, 1, .36, 1) both;
 }
 @keyframes panel-soft-leave {
   from { opacity: 1; transform: translate3d(0, 0, 0); }
-  to { opacity: 0; transform: translate3d(0, -.35rem, 0); }
+  to { opacity: 0; transform: translate3d(var(--leave-x, -2.2rem), 0, 0); }
 }
 @keyframes panel-soft-enter {
-  from { opacity: 0; }
-  to { opacity: 1; }
+  from { opacity: 0; transform: translate3d(var(--enter-x, 1.6rem), 0, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
 }
 
 [data-enter] {
@@ -149,21 +151,21 @@ main[data-tabs-enabled] > [role="tabpanel"][data-panel-state="enter"] {
   --entry-scale: .975;
 }
 
-[data-enter="1"] { --section-delay: .06s; --enter-duration: .85s; }
-[data-enter="2"] { --section-delay: .28s; --enter-duration: .98s; }
-[data-enter="3"] { --section-delay: .54s; --enter-duration: 1.08s; }
-[data-enter="4"] { --section-delay: .82s; --enter-duration: 1.08s; }
-[data-enter="5"] { --section-delay: 1.10s; --enter-duration: 1.08s; }
-[data-enter="6"] { --section-delay: 1.38s; --enter-duration: 1.02s; }
-[data-enter="7"] { --section-delay: 1.64s; --enter-duration: .98s; }
-[data-enter="8"] { --section-delay: 1.88s; --enter-duration: .92s; }
+[data-enter="1"] { --section-delay: .03s; --enter-duration: .58s; }
+[data-enter="2"] { --section-delay: .14s; --enter-duration: .64s; }
+[data-enter="3"] { --section-delay: .27s; --enter-duration: .70s; }
+[data-enter="4"] { --section-delay: .40s; --enter-duration: .70s; }
+[data-enter="5"] { --section-delay: .54s; --enter-duration: .70s; }
+[data-enter="6"] { --section-delay: .68s; --enter-duration: .66s; }
+[data-enter="7"] { --section-delay: .80s; --enter-duration: .64s; }
+[data-enter="8"] { --section-delay: .92s; --enter-duration: .62s; }
 
 [data-from="slow-fade"] {
   --from-x: 0px;
   --from-y: 1.8rem;
   --from-tilt: 0deg;
   --entry-scale: .972;
-  --enter-duration: 1.2s;
+  --enter-duration: .78s;
 }
 
 [data-enter-state="waiting"]:not(:focus-within) {
@@ -181,7 +183,7 @@ main[data-tabs-enabled] > [role="tabpanel"][data-panel-state="enter"] {
   transform: translate3d(0, 4.2rem, 0) rotate(7deg) scale(.94);
 }
 .phrase-card[data-from="card-up"][data-enter-state="visible"] {
-  animation: card-rise-in 1.05s cubic-bezier(.22, 1, .36, 1) .78s both;
+  animation: card-rise-in .68s cubic-bezier(.22, 1, .36, 1) .38s both;
 }
 @keyframes wedding-glide-in {
   0% {

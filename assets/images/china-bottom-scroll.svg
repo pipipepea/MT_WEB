@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 200" preserveAspectRatio="xMidYMax slice">
+  <defs>
+    <linearGradient id="skyInk" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fcf6e8" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#efe0be" stop-opacity=".45"/>
+    </linearGradient>
+    <linearGradient id="farMtn" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#9e5a3e" stop-opacity=".22"/>
+      <stop offset="100%" stop-color="#6b3226" stop-opacity=".08"/>
+    </linearGradient>
+    <linearGradient id="nearMtn" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#7c2820" stop-opacity=".34"/>
+      <stop offset="100%" stop-color="#4e1714" stop-opacity=".16"/>
+    </linearGradient>
+    <linearGradient id="wallStone" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#7b201c"/>
+      <stop offset="55%" stop-color="#9e3924"/>
+      <stop offset="100%" stop-color="#c4812b"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1440" height="200" fill="url(#skyInk)"/>
+
+  <!-- Soft crimson ink-wash sun / seal moon -->
+  <circle cx="980" cy="76" r="34" fill="#c93627" fill-opacity=".18"/>
+  <circle cx="980" cy="76" r="41" fill="none" stroke="#d49622" stroke-opacity=".25" stroke-width="1.2" stroke-dasharray="4 4"/>
+
+  <!-- Distant misty mountains -->
+  <path d="M0 165 Q120 82 260 120 T560 88 T880 122 T1180 78 T1440 116 L1440 200 L0 200 Z" fill="url(#farMtn)"/>
+  <path d="M0 182 Q200 114 395 142 T785 110 T1160 144 T1440 118 L1440 200 L0 200 Z" fill="url(#nearMtn)"/>
+
+  <!-- Great Wall winding up left-center ridge -->
+  <path d="M24 188 Q165 130 295 144 Q435 160 565 104 Q685 56 815 116" fill="none" stroke="url(#wallStone)" stroke-opacity=".68" stroke-width="10" stroke-linecap="round"/>
+  <path d="M24 183 Q165 125 295 139 Q435 155 565 99 Q685 51 815 111" fill="none" stroke="#fff3cf" stroke-opacity=".85" stroke-width="2.2" stroke-dasharray="8 6"/>
+  <path d="M24 193 Q165 135 295 149 Q435 165 565 109 Q685 61 815 121" fill="none" stroke="#5c1714" stroke-opacity=".42" stroke-width="1.5"/>
+
+  <!-- Watchtower 1 -->
+  <g transform="translate(274 114)" fill="#7d1f1b" fill-opacity=".82">
+    <path d="M2 28 L5 10 L31 10 L34 28 Z"/>
+    <path d="M0 10 L0 4 L7 4 L7 8 L14 8 L14 4 L22 4 L22 8 L29 8 L29 4 L36 4 L36 10 Z"/>
+    <rect x="12" y="15" width="4" height="6" rx="1" fill="#fcf6e8"/>
+    <rect x="20" y="15" width="4" height="6" rx="1" fill="#fcf6e8"/>
+  </g>
+
+  <!-- Watchtower 2 (Peak) -->
+  <g transform="translate(612 52)" fill="#8c231c" fill-opacity=".85">
+    <path d="M3 34 L7 12 L37 12 L41 34 Z"/>
+    <path d="M1 12 L1 5 L9 5 L9 9 L17 9 L17 5 L27 5 L27 9 L35 9 L35 5 L43 5 L43 12 Z"/>
+    <rect x="14" y="18" width="5" height="7" rx="1" fill="#fcf6e8"/>
+    <rect x="25" y="18" width="5" height="7" rx="1" fill="#fcf6e8"/>
+  </g>
+
+  <!-- Chinese Curved-Roof Pavilion (Ting) on right -->
+  <g transform="translate(1095 72)" fill="#6e1917" fill-opacity=".84">
+    <!-- Top finial & upper curved roof -->
+    <circle cx="48" cy="4" r="2.5"/>
+    <path d="M48 6 Q32 22 14 24 Q26 28 48 25 Q70 28 82 24 Q64 22 48 6 Z"/>
+    <!-- Lower curved eaves -->
+    <path d="M48 27 Q26 42 4 44 Q18 50 48 47 Q78 50 92 44 Q70 42 48 27 Z"/>
+    <!-- Pillars & platform -->
+    <rect x="24" y="47" width="4" height="28"/>
+    <rect x="46" y="47" width="4" height="28"/>
+    <rect x="68" y="47" width="4" height="28"/>
+    <rect x="14" y="75" width="68" height="6" rx="2"/>
+  </g>
+
+  <!-- Ink-wash Pine Trees beside pavilion -->
+  <g stroke="#4f1c18" stroke-opacity=".68" fill="#5e2922" fill-opacity=".46" stroke-linecap="round">
+    <path d="M1068 178 Q1064 148 1074 128 Q1080 116 1072 104" fill="none" stroke-width="3.2"/>
+    <ellipse cx="1072" cy="106" rx="24" ry="8"/>
+    <ellipse cx="1058" cy="122" rx="18" ry="6"/>
+    <ellipse cx="1084" cy="119" rx="17" ry="6"/>
+
+    <path d="M1236 176 Q1242 150 1232 134" fill="none" stroke-width="2.8"/>
+    <ellipse cx="1232" cy="130" rx="22" ry="7"/>
+    <ellipse cx="1248" cy="142" rx="16" ry="5.5"/>
+  </g>
+
+  <!-- Xiangyun Clouds -->
+  <g fill="none" stroke="#9d4226" stroke-opacity=".42" stroke-width="1.9" stroke-linecap="round">
+    <path d="M120 62 c16 0 24-10 38-10 12 0 18 8 18 14 0 8-8 12-16 12 H98 c-8 0-12-5-12-9 0-6 6-9 13-7"/>
+    <path d="M875 44 c14 0 21-9 34-9 11 0 16 7 16 12 0 7-7 11-14 11 H858 c-7 0-11-4-11-8 0-5 5-8 11-6"/>
+    <path d="M1310 66 c15 0 22-9 35-9 11 0 16 7 16 13 0 7-7 11-15 11 H1290 c-7 0-11-4-11-8 0-5 5-8 12-6"/>
+  </g>
+
+  <!-- Calligraphy ink brush base stroke & small vermilion seal -->
+  <path d="M0 184 Q360 164 720 182 T1440 174" fill="none" stroke="#7d1f1b" stroke-opacity=".42" stroke-width="3.2" stroke-linecap="round"/>
+  <path d="M80 192 Q480 176 920 190 T1380 183" fill="none" stroke="#d49622" stroke-opacity=".48" stroke-width="1.5" stroke-linecap="round"/>
+  <g transform="translate(1366 132)">
+    <rect width="26" height="26" rx="4" fill="#9e1e1c" fill-opacity=".82"/>
+    <rect x="2" y="2" width="22" height="22" rx="3" fill="none" stroke="#ffe39f" stroke-opacity=".7" stroke-width="1"/>
+    <text x="13" y="18" text-anchor="middle" font-family="SimSun, 'Noto Serif', serif" font-size="14" fill="#fff5d8">明</text>
+  </g>
+</svg>
