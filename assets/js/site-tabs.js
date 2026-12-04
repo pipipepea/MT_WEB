@@ -2,12 +2,13 @@
 
 (() => {
   const tablist = document.querySelector("#site-tabs");
-  const tabsWrap = tablist.parentElement;
   const header = document.querySelector(".site-header");
   const main = document.querySelector("#main");
+  if (!tablist || !header || !main) return;
+  const tabsWrap = tablist.parentElement;
   const tabs = [...tablist.querySelectorAll("a")];
   const panels = tabs.map(tab => document.querySelector(tab.hash));
-  if (panels.some(panel => !panel)) return;
+  if (!tabs.length || panels.some(panel => !panel)) return;
 
   let selected = -1;
   let transitionToken = 0;
@@ -164,6 +165,7 @@
 
   function revealTab() {
     const tab = tabs[selected];
+    if (!tab) return;
     if (tab.offsetLeft < tablist.scrollLeft) {
       tablist.scrollLeft = tab.offsetLeft;
     } else if (tab.offsetLeft + tab.offsetWidth > tablist.scrollLeft + tablist.clientWidth) {
@@ -298,9 +300,17 @@
     }, 135);
   }
 
+  function scrollToTop(smooth = false) {
+    if (smooth) {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    } else {
+      window.scrollTo(0, 0);
+    }
+  }
+
   function switchByWheel(nextIndex) {
     if (nextIndex < 0 || nextIndex >= panels.length || nextIndex === selected) return;
-    showPanel(nextIndex, () => window.scrollTo({ top: 0, behavior: "instant" }));
+    showPanel(nextIndex, () => scrollToTop(false));
     updateAddress(tabs[nextIndex].hash, true);
   }
 
@@ -324,12 +334,13 @@
   function moveToTarget(target, index) {
     if (target?.tagName === "DETAILS") target.open = true;
     const focusTarget = target?.tagName === "DETAILS" ? target.querySelector("summary") : panels[index];
-    const behavior = reduceMotion.matches ? "instant" : "smooth";
-    focusTarget.focus({ preventScroll: true });
+    const smooth = !reduceMotion.matches;
+    const behavior = smooth ? "smooth" : "auto";
+    focusTarget?.focus({ preventScroll: true });
     if (target && target.id !== "top" && target !== panels[index]) {
       target.scrollIntoView({ block: "start", behavior });
     } else {
-      window.scrollTo({ top: 0, behavior });
+      scrollToTop(smooth);
     }
   }
 
@@ -342,13 +353,14 @@
     showPanel(route.index, () => {
       if (route.target && route.target !== panels[route.index] && route.target.id !== "top") {
         if (route.target.tagName === "DETAILS") route.target.open = true;
-        if (initial) window.requestAnimationFrame(() => route.target.scrollIntoView({ block: "start", behavior: "instant" }));
+        if (initial) window.requestAnimationFrame(() => route.target.scrollIntoView({ block: "start", behavior: "auto" }));
       }
     });
   }
 
   document.addEventListener("click", event => {
     if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    if (!(event.target instanceof Element)) return;
     const link = event.target.closest('a[href^="#"]');
     if (!link) return;
     const route = destination(link.hash);
@@ -359,7 +371,7 @@
     const afterUnhide = isTabClick
       ? () => {
           link.focus({ preventScroll: true });
-          window.scrollTo({ top: 0, behavior: "instant" });
+          scrollToTop(false);
         }
       : () => moveToTarget(route.target, route.index);
 
@@ -386,12 +398,12 @@
       event.target.click();
       return;
     }
-    if (!Object.hasOwn(positions, event.key)) return;
+    if (!Object.prototype.hasOwnProperty.call(positions, event.key)) return;
     event.preventDefault();
     const index = positions[event.key];
     showPanel(index, () => {
       tabs[index].focus({ preventScroll: true });
-      if (index !== current) window.scrollTo({ top: 0, behavior: "instant" });
+      if (index !== current) scrollToTop(false);
     });
     updateAddress(tabs[index].hash, true);
   });
@@ -438,7 +450,8 @@
   updateTabOverflow();
 
   const lightbox = document.querySelector("#feedback-lightbox");
-  if (lightbox instanceof HTMLDialogElement) {
+  if (lightbox instanceof HTMLElement) {
+    const FEEDBACK_SRC_RE = /^assets\/images\/feedback\/[a-z0-9_-]+\.(?:jpe?g|png|webp)$/i;
     const feedbackTriggers = [...document.querySelectorAll("[data-feedback-open]")];
     const lightboxImg = lightbox.querySelector("#feedback-lightbox-img");
     const lightboxCaption = lightbox.querySelector("#feedback-lightbox-caption");
@@ -446,17 +459,39 @@
     const closeBtn = lightbox.querySelector(".feedback-lightbox-close");
     const prevBtn = lightbox.querySelector(".feedback-lightbox-nav.is-prev");
     const nextBtn = lightbox.querySelector(".feedback-lightbox-nav.is-next");
+    const supportsModal = typeof lightbox.showModal === "function";
     let activeFeedbackIndex = 0;
+
+    function isLightboxOpen() {
+      return Boolean(lightbox.open || lightbox.hasAttribute("open"));
+    }
+
+    function clearLightboxImage() {
+      if (lightboxImg) {
+        lightboxImg.removeAttribute("src");
+        lightboxImg.alt = "";
+      }
+    }
+
+    function closeLightbox() {
+      if (supportsModal && lightbox.open) {
+        lightbox.close();
+      } else {
+        lightbox.removeAttribute("open");
+      }
+      clearLightboxImage();
+    }
 
     function openFeedbackAt(index) {
       if (!feedbackTriggers.length) return;
       const total = feedbackTriggers.length;
       activeFeedbackIndex = ((index % total) + total) % total;
       const trigger = feedbackTriggers[activeFeedbackIndex];
-      const src = trigger.getAttribute("data-src");
+      const src = trigger.getAttribute("data-src") || "";
       const thumbImg = trigger.querySelector("img");
       const caption = trigger.getAttribute("data-caption") || "";
-      if (lightboxImg && src) {
+      if (!FEEDBACK_SRC_RE.test(src)) return;
+      if (lightboxImg) {
         lightboxImg.src = src;
         lightboxImg.alt = thumbImg?.alt || caption || "Phản hồi của học viên";
       }
@@ -466,8 +501,9 @@
       if (lightboxCount) {
         lightboxCount.textContent = `${activeFeedbackIndex + 1} / ${total}`;
       }
-      if (!lightbox.open) {
-        lightbox.showModal();
+      if (!isLightboxOpen()) {
+        if (supportsModal) lightbox.showModal();
+        else lightbox.setAttribute("open", "");
       }
     }
 
@@ -482,18 +518,22 @@
 
     prevBtn?.addEventListener("click", () => openFeedbackAt(activeFeedbackIndex - 1));
     nextBtn?.addEventListener("click", () => openFeedbackAt(activeFeedbackIndex + 1));
-    closeBtn?.addEventListener("click", () => lightbox.close());
+    closeBtn?.addEventListener("click", closeLightbox);
+    lightbox.addEventListener("close", clearLightboxImage);
     lightbox.addEventListener("click", event => {
-      if (event.target === lightbox) lightbox.close();
+      if (event.target === lightbox) closeLightbox();
     });
     document.addEventListener("keydown", event => {
-      if (!lightbox.open) return;
+      if (!isLightboxOpen()) return;
       if (event.key === "ArrowLeft") {
         event.preventDefault();
         openFeedbackAt(activeFeedbackIndex - 1);
       } else if (event.key === "ArrowRight") {
         event.preventDefault();
         openFeedbackAt(activeFeedbackIndex + 1);
+      } else if (event.key === "Escape" && !supportsModal) {
+        event.preventDefault();
+        closeLightbox();
       }
     });
   }

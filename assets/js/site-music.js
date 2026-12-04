@@ -5,7 +5,9 @@
   if (!toggle) return;
 
   const AudioEngine = window.AudioContext || window.webkitAudioContext;
+  const AUDIO_SRC_RE = /^assets\/audio\/[a-z0-9/_-]+\.(?:mp3|ogg|wav|m4a)$/i;
   let customSrc = toggle.dataset.audioSrc?.trim() || "";
+  if (customSrc && !AUDIO_SRC_RE.test(customSrc)) customSrc = "";
   if (!customSrc && !AudioEngine) return;
 
   toggle.hidden = false;
@@ -13,6 +15,23 @@
   const STORAGE_KEY = "mt-bgm-muted";
   const labelNode = toggle.querySelector(".music-label");
   const musicName = toggle.dataset.musicName?.trim() || "Sứ Thanh Hoa";
+
+  function readMuted() {
+    try {
+      return window.sessionStorage.getItem(STORAGE_KEY) === "1";
+    } catch {
+      return false;
+    }
+  }
+
+  function writeMuted(muted) {
+    try {
+      if (muted) window.sessionStorage.setItem(STORAGE_KEY, "1");
+      else window.sessionStorage.removeItem(STORAGE_KEY);
+    } catch {
+      // Bỏ qua nếu trình duyệt chặn sessionStorage trong chế độ riêng tư.
+    }
+  }
 
   let isPlaying = false;
   let audioEl = null;
@@ -297,7 +316,7 @@
         audioEl.addEventListener("error", () => {
           customSrc = "";
           audioEl = null;
-          if (sessionStorage.getItem(STORAGE_KEY) !== "1") {
+          if (!readMuted()) {
             startSynthMusic();
           }
         }, { once: true });
@@ -349,17 +368,17 @@
       return;
     }
     detachUnlockListeners();
-    if (sessionStorage.getItem(STORAGE_KEY) === "1") return;
+    if (readMuted()) return;
     await startMusic();
   }
 
   toggle.addEventListener("click", async () => {
     detachUnlockListeners();
     if (isPlaying) {
-      sessionStorage.setItem(STORAGE_KEY, "1");
+      writeMuted(true);
       stopMusic();
     } else {
-      sessionStorage.removeItem(STORAGE_KEY);
+      writeMuted(false);
       await startMusic();
     }
   });
@@ -390,7 +409,7 @@
   });
 
   updateUI(false);
-  if (sessionStorage.getItem(STORAGE_KEY) !== "1") {
+  if (!readMuted()) {
     startMusic().then(ok => {
       if (!ok) {
         document.addEventListener("pointerdown", unlockOnFirstGesture, { passive: true });

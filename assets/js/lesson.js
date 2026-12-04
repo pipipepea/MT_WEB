@@ -1,5 +1,6 @@
 "use strict";
 
+(() => {
 const goalMessages = {
   start: {
     text: "Bạn có thể bắt đầu bằng 你好 (nǐ hǎo), nghĩa là “xin chào”.",
@@ -24,6 +25,8 @@ const goalMessages = {
 };
 
 const welcome = document.querySelector("#loi-chao");
+const quiz = document.querySelector("#quiz");
+if (!welcome || !quiz || typeof lessonTopics === "undefined") return;
 const goalMessage = document.querySelector("#goal-message");
 const goalButtons = [...welcome.querySelectorAll("[data-goal]")];
 
@@ -33,6 +36,7 @@ for (const button of goalButtons) {
       option.setAttribute("aria-pressed", String(option === button));
     }
     const choice = goalMessages[button.dataset.goal];
+    if (!choice || !goalMessage) return;
     const linksWrap = document.createElement("span");
     linksWrap.className = "goal-links";
     for (const item of choice.links) {
@@ -47,7 +51,6 @@ for (const button of goalButtons) {
 }
 
 const ROUND_SIZE = 5;
-const quiz = document.querySelector("#quiz");
 const modeButtons = [...quiz.querySelectorAll("[data-mode]")];
 const step = document.querySelector("#quiz-step");
 const progress = document.querySelector("#quiz-progress");
@@ -232,7 +235,7 @@ function speakChinese(text) {
 
 function slideStage() {
   stageMotion?.cancel();
-  if (!stage.animate) return;
+  if (typeof stage?.animate !== "function") return;
   stageMotion = stage.animate([
     { opacity: 0.58, transform: "translateX(.45rem)" },
     { opacity: 1, transform: "none" }
@@ -240,13 +243,16 @@ function slideStage() {
 }
 
 function advanceQuestion() {
+  let advanced = false;
   const showNext = () => {
+    if (advanced) return;
+    advanced = true;
     round += 1;
     renderQuestion();
     prompt.focus();
   };
 
-  if (!stage.animate) {
+  if (typeof stage?.animate !== "function") {
     showNext();
     return;
   }
@@ -257,7 +263,11 @@ function advanceQuestion() {
     { opacity: 1, transform: "none" },
     { opacity: 0.55, transform: "translateX(-.4rem)" }
   ], { duration: 170, easing: "ease-in", fill: "forwards" });
-  stageMotion.finished.then(showNext, () => {});
+  if (stageMotion?.finished) {
+    stageMotion.finished.then(showNext, showNext);
+  } else {
+    window.setTimeout(showNext, 175);
+  }
 }
 
 function shuffle(items) {
@@ -714,3 +724,4 @@ copyMsgBtn?.addEventListener("click", async () => {
 startRound();
 welcome.hidden = false;
 quiz.hidden = false;
+})();

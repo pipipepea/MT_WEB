@@ -91,7 +91,7 @@ body[data-season="teachers"] { --season-glow: #f8e3cb; --season-accent: #ca882c;
   transition: transform .36s cubic-bezier(.22, 1, .36, 1), width .36s cubic-bezier(.22, 1, .36, 1);
 }
 
-main[data-tabs-enabled] { overflow-x: clip; min-height: 55vh; }
+main[data-tabs-enabled] { overflow-x: hidden; overflow-x: clip; min-height: 55vh; }
 main[data-tabs-enabled] > [role="tabpanel"][data-panel-direction="right"] { --leave-x: -2.2rem; --enter-x: 1.6rem; }
 main[data-tabs-enabled] > [role="tabpanel"][data-panel-direction="left"] { --leave-x: 2.2rem; --enter-x: -1.6rem; }
 main[data-tabs-enabled] > [role="tabpanel"][data-panel-state="leave"] {

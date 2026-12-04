@@ -4,6 +4,7 @@
   const practice = document.querySelector("#hoc-thu");
   const note = document.querySelector("#weather-note");
   const summary = document.querySelector("#weather-summary");
+  if (!practice || !note || !summary) return;
   const localClock = new Intl.DateTimeFormat("en-GB", {
     timeZone: "Asia/Ho_Chi_Minh",
     year: "numeric", month: "2-digit", day: "2-digit",
@@ -27,6 +28,7 @@
   }
 
   function readWeather(payload) {
+    if (!payload || typeof payload !== "object") throw new Error("Invalid payload");
     const current = payload.current_condition?.[0];
     const temperature = Number.parseFloat(current?.temp_C);
     if (!Number.isFinite(temperature)) throw new Error("Missing current temperature");
@@ -60,6 +62,19 @@
     if (summary.textContent !== message) summary.textContent = message;
   }
 
+  async function fetchWithTimeout(url, ms) {
+    const controller = typeof AbortController === "function" ? new AbortController() : null;
+    const timer = controller ? window.setTimeout(() => controller.abort(), ms) : null;
+    try {
+      return await fetch(url, {
+        credentials: "omit",
+        ...(controller ? { signal: controller.signal } : {})
+      });
+    } finally {
+      if (timer !== null) window.clearTimeout(timer);
+    }
+  }
+
   async function update() {
     render();
     if (document.hidden || loading || Date.now() < nextRequest) return;
@@ -67,7 +82,7 @@
 
     for (const url of weatherUrls) {
       try {
-        const response = await fetch(url, { credentials: "omit", signal: AbortSignal.timeout(7_000) });
+        const response = await fetchWithTimeout(url, 7_000);
         if (!response.ok) continue;
         reading = readWeather(await response.json());
         nextRequest = Date.now() + updateEvery;

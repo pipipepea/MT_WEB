@@ -5,8 +5,15 @@
   const dayLength = 86_400_000;
   const dateOptions = { timeZone, year: "numeric", month: "numeric", day: "numeric" };
   const gregorian = new Intl.DateTimeFormat("en-GB", dateOptions);
-  const lunar = new Intl.DateTimeFormat("en-u-ca-chinese-nu-latn", dateOptions);
-  const hasLunarCalendar = lunar.resolvedOptions().calendar === "chinese";
+  let lunar = null;
+  let hasLunarCalendar = false;
+  try {
+    lunar = new Intl.DateTimeFormat("en-u-ca-chinese-nu-latn", dateOptions);
+    hasLunarCalendar = lunar.resolvedOptions().calendar === "chinese";
+  } catch {
+    lunar = null;
+    hasLunarCalendar = false;
+  }
   const currentSeason = document.querySelector("#season-label");
   const phraseAreas = [document.querySelector("#season-phrase"), document.querySelector("#practice-phrase")];
   const seasons = {
@@ -75,9 +82,13 @@
       currentSeason.hidden = false;
     }
     for (const area of phraseAreas) {
-      area.querySelector('[data-part="han"]').textContent = han;
-      area.querySelector('[data-part="pinyin"]').textContent = pinyin;
-      area.querySelector('[data-part="meaning"]').textContent = meaning;
+      if (!area) continue;
+      const hanNode = area.querySelector('[data-part="han"]');
+      const pinyinNode = area.querySelector('[data-part="pinyin"]');
+      const meaningNode = area.querySelector('[data-part="meaning"]');
+      if (hanNode) hanNode.textContent = han;
+      if (pinyinNode) pinyinNode.textContent = pinyin;
+      if (meaningNode) meaningNode.textContent = meaning;
       const title = area.querySelector('[data-part="label"]');
       if (title) title.textContent = scene.offset === undefined ? "Câu tiếng Trung theo mùa" : `Một câu cho dịp ${label}`;
     }

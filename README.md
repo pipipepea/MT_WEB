@@ -1,25 +1,48 @@
 ﻿# Tiếng Trung Minh Thư
 
-Trang giới thiệu lớp tiếng Trung HSK 1–4 của cô Minh Thư, có phần chọn mục tiêu và trò học thử.
+Trang giới thiệu lớp tiếng Trung HSK 1–4 của cô Minh Thư, gồm lộ trình học chi tiết, phản hồi học viên, trò chơi học thử 24 câu và thông tin liên hệ.
 
-## Cấu trúc
+## Cấu trúc thư mục
 
-- `index.html` — nội dung trang và bố cục.
-- `assets/css/style.css` — giao diện, màu sắc và quy tắc hiển thị trên thiết bị di động.
-- `assets/css/site-shell.css` — kiểu tab, màu theo mùa và hiệu ứng chúc mừng.
-- `assets/css/experience.css` — trang trí dịp lễ, hiệu ứng xuất hiện và nút âm thanh góc trang.
-- `assets/js/lesson-bank.js` — 24 câu giao tiếp HSK 1 theo 6 chủ đề dành cho người mới. Mỗi câu dùng cho đủ các kiểu bài.
-- `assets/js/lesson.js` — trò chơi 5 câu mỗi lượt không trùng lặp, điểm số, chuỗi đúng, phát âm tiếng Trung, hiệu ứng tung hoa toàn màn hình và bảng thành tích cuối lượt.
-- `assets/js/lesson-effects.js` — bật, tắt và phát âm thanh dây gảy của bài học.
-- `assets/js/site-music.js` — phát nhạc nền bài *Sứ Thanh Hoa* từ tệp `assets/audio/su-thanh-hoa.mp3` (tự động chuyển sang cổ tranh + sáo trúc ngũ cung qua Web Audio API nếu thiếu tệp).
-- `assets/js/site-weather.js` — đọc thời tiết TP.HCM từ wttr.is (wttr.in dự phòng), cập nhật khoảng 30 phút một lần khi trang hiển thị. Khi mất kết nối, ánh sáng chuyển theo giờ TP.HCM.
-- `assets/js/site-tabs.js` — chuyển tab, điều hướng bàn phím, hộp xem phóng to ảnh phản hồi và căn vị trí liên kết khi thanh đầu trang được ghim.
-- `assets/js/site-theme.js` — chọn màu và câu tiếng Trung theo mùa hoặc ngày lễ, dựa trên giờ Việt Nam. Tết Nguyên đán và Trung thu dùng lịch âm có sẵn của trình duyệt, có thể ghi đè ngày khi lịch Việt Nam khác. Mùng 1 Tết Đinh Mùi dùng ngày 6/2/2027 theo [thông báo của Bộ Nội vụ](https://moha.gov.vn/nghi-quyet-tw4/tin-tuc/thong-bao-lich-nghi-tet-am-lich-quoc-khanh-nam-2027---id19741).
-- `assets/audio/su-thanh-hoa.mp3` — nhạc nền *Sứ Thanh Hoa*.
-- `assets/images/feedback-01.jpg`–`feedback-06.jpg` — bộ 6 ảnh phản hồi và thành quả của học viên trong mục giới thiệu.
-- `assets/images/teacher-minh-thu-cutout.webp` — ảnh giáo viên đã tách nền, chạy viền bo vàng-kem và tối ưu dung lượng (từ bản gốc `teacher-minh-thu.jpg`).
-- `assets/images/china-top-wall.svg`, `assets/images/china-bottom-scroll.svg` — tranh vector phong cách thư pháp – thủy mặc Vạn Lý Trường Thành và kiến trúc Trung Hoa cho đầu trang và cuối trang.
+```text
+.
+├── index.html                          # Trang đơn 7 tab & khai báo bảo mật CSP
+├── README.md                           # Tài liệu cấu trúc mã nguồn
+└── assets/
+    ├── audio/
+    │   └── su-thanh-hoa.mp3            # Nhạc nền bài Sứ Thanh Hoa
+    ├── css/
+    │   ├── style.css                   # Giao diện chính, bảng màu Đỏ-Vàng & responsive
+    │   ├── site-shell.css              # Thanh tab, chủ đề theo mùa & hiệu ứng chúc mừng
+    │   └── experience.css              # Trang trí lễ hội, nút nhạc nền & không gian học thử
+    ├── images/
+    │   ├── brand/
+    │   │   └── favicon.svg             # Biểu tượng con dấu chữ 明 cho tab trình duyệt
+    │   ├── decor/
+    │   │   ├── china-top-wall.svg      # Minh họa thủy mặc đầu trang
+    │   │   └── china-bottom-scroll.svg # Tranh cuộn Vạn Lý Trường Thành cuối trang
+    │   ├── feedback/
+    │   │   └── feedback-01..06.jpg     # Bộ 6 ảnh cảm nhận & bài viết học viên
+    │   └── teacher/
+    │       └── teacher-minh-thu-cutout.webp # Ảnh chân dung giáo viên đã tách nền
+    └── js/
+        ├── lesson-bank.js              # 24 câu giao tiếp HSK 1 theo 6 chủ đề
+        ├── lesson-effects.js           # Âm thanh ngũ cung gảy dây khi trả lời
+        ├── lesson.js                   # Logic trò chơi 5 câu, chấm điểm & tung hoa
+        ├── site-music.js               # Trình phát MP3 + nhạc cổ phong Web Audio dự phòng
+        ├── site-tabs.js                # Chuyển 7 tab mượt, gõ chữ & hộp phóng to ảnh (Lightbox)
+        ├── site-theme.js               # Chủ đề theo mùa & lễ hội (âm/dương lịch Việt Nam)
+        └── site-weather.js             # Ánh sáng ban ngày/tối theo thời tiết & giờ TP.HCM
+```
+
+## Bảo mật & Tương thích trình duyệt
+
+- **Content Security Policy & Referrer**: Khai báo chặt chẽ trong `index.html` (`default-src 'self'`, `object-src 'none'`, `base-uri 'self'`, `form-action 'self'`, `strict-origin-when-cross-origin`), toàn bộ liên kết ngoài đều dùng `rel="noopener noreferrer"`.
+- **Kiểm tra dữ liệu đầu vào**: Đường dẫn âm thanh (`site-music.js`) và ảnh phóng to (`site-tabs.js`) đều được kiểm tra bằng biểu thức chính quy chỉ cho phép tệp nội bộ hợp lệ.
+- **Tương thích đa trình duyệt (Chrome, Edge, Firefox, Safari)**:
+  - Có fallback cho `100vh` / `100dvh`, `overflow-x: hidden` / `clip`, `-webkit-backdrop-filter`, `window.scrollTo`, `AbortController` hết hạn yêu cầu thời tiết, `<dialog>` fallback và bảo vệ `sessionStorage` ở chế độ riêng tư.
+  - Không để `src=""` rỗng trên thẻ ảnh lightbox (tránh trình duyệt gọi nhầm trang chủ làm ảnh) và có `favicon.svg` nội bộ để tránh lỗi 404.
 
 ## Xem trang
 
-Mở `index.html` bằng trình duyệt có bật JavaScript để chơi. Trang không cần cài thêm thư viện hay chạy máy chủ. Lưu HTML, CSS và JavaScript dưới dạng UTF-8 để giữ đúng dấu tiếng Việt và chữ Hán.
+Mở `index.html` qua máy chủ tĩnh hoặc GitHub Pages (`https://pipipepea.github.io/MT_WEB/`). Lưu HTML, CSS và JavaScript dưới dạng UTF-8 để giữ đúng dấu tiếng Việt và chữ Hán.
