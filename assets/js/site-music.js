@@ -5,7 +5,7 @@
   if (!toggle) return;
 
   const AudioEngine = window.AudioContext || window.webkitAudioContext;
-  const customSrc = toggle.dataset.audioSrc?.trim() || "";
+  let customSrc = toggle.dataset.audioSrc?.trim() || "";
   if (!customSrc && !AudioEngine) return;
 
   toggle.hidden = false;
@@ -17,7 +17,7 @@
   let audioEl = null;
   let fadeTimer = null;
 
-  // Web Audio synthesis state for "Nǐ Hǎo" pentatonic guzheng + music box loop
+  // Web Audio synthesis state: 8-bar pentatonic Jiangnan-style guzheng + bamboo flute loop
   let ctx = null;
   let masterGain = null;
   let dryGain = null;
@@ -26,31 +26,50 @@
   let nextStepTime = 0;
   let stepIndex = 0;
 
-  const STEP_SEC = 60 / 82 / 2; // ~82 BPM, eighth-note grid (~0.365s per step)
+  const STEP_SEC = 60 / 74 / 2; // ~74 BPM, eighth-note grid (~0.405s)
 
-  // Pentatonic melody & soft accompaniment (MIDI notes, null = rest)
-  // 32 eighth-note steps (4 bars of 4/4), warm welcoming "Nǐ Hǎo" motif
-  const melody = [
-    72, 76, 79, null, 76, 74, 72, null, // C5 E5 G5 - E5 D5 C5 -
-    74, 76, 79, 81, 79, null, null, null, // D5 E5 G5 A5 G5 - - -
-    81, 79, 76, null, 74, 76, 72, null, // A5 G5 E5 - D5 E5 C5 -
-    74, 76, 74, 72, 72, null, null, null  // D5 E5 D5 C5 C5 - - -
+  // 64 eighth-note steps (8 bars of 4/4) in A minor / C major pentatonic
+  const guzhengMelody = [
+    76, 79, 81, null, 79, 76, 74, null, // Bar 1 (Am)
+    72, 74, 76, null, 74, 72, 69, null, // Bar 2 (F)
+    67, 69, 72, 74, 76, null, 79, null, // Bar 3 (C)
+    76, 74, 72, 74, 76, null, null, null, // Bar 4 (G)
+    81, null, 79, 76, 74, 76, 72, null, // Bar 5 (Am)
+    74, 76, 74, 72, 69, null, 67, null, // Bar 6 (Dm)
+    64, 67, 69, 72, 74, 76, 79, null, // Bar 7 (Em)
+    76, 74, 72, 69, 69, null, null, null // Bar 8 (Am)
   ];
 
-  // Sparkle music-box accents on key "Nǐ hǎo" cadence beats
-  const bellAccents = [
-    84, null, null, null, null, null, null, null,
-    null, null, 86, null, 84, null, null, null,
-    88, null, null, null, null, null, 84, null,
-    null, null, 79, null, 84, null, null, null
-  ];
+  // Subtle guzheng grace notes on phrase openings
+  const graceNotes = {
+    0: 74,
+    16: 64,
+    32: 79,
+    56: 79
+  };
 
-  // Warm arpeggiated bass/pad notes (C, Am, F, G)
+  // Bamboo flute (Dizi / Xiao) sustained phrases over bars 3-4 & 7-8
+  const fluteNotes = {
+    16: { midi: 79, dur: 1.45 },
+    20: { midi: 76, dur: 1.5 },
+    24: { midi: 74, dur: 1.3 },
+    28: { midi: 76, dur: 1.85 },
+    48: { midi: 76, dur: 1.5 },
+    52: { midi: 79, dur: 1.45 },
+    56: { midi: 76, dur: 1.3 },
+    60: { midi: 69, dur: 2.1 }
+  };
+
+  // Warm arpeggiated pentatonic bass/accompaniment (Am -> F -> C -> G -> Am -> Dm -> Em -> Am)
   const bassLine = [
-    48, null, 55, null, 60, null, 55, null, // C3 G3 C4 G3
-    45, null, 52, null, 57, null, 52, null, // A2 E3 A3 E3
-    41, null, 48, null, 53, null, 48, null, // F2 C3 F3 C3
-    43, null, 50, null, 55, null, 50, null  // G2 D3 G3 D3
+    45, null, 52, null, 57, null, 52, null, // Am
+    41, null, 48, null, 53, null, 48, null, // F
+    48, null, 55, null, 60, null, 55, null, // C
+    43, null, 50, null, 55, null, 50, null, // G
+    45, null, 52, null, 57, null, 52, null, // Am
+    50, null, 57, null, 62, null, 57, null, // Dm
+    40, null, 47, null, 52, null, 47, null, // Em
+    45, null, 52, null, 57, null, 52, null  // Am
   ];
 
   function midiToFreq(midi) {
@@ -61,9 +80,9 @@
     isPlaying = playing;
     toggle.setAttribute("aria-pressed", String(playing));
     toggle.dataset.state = playing ? "playing" : "paused";
-    toggle.title = playing ? "Tạm dừng nhạc nền Ni Hao" : "Phát nhạc nền Ni Hao";
+    toggle.title = playing ? "Tạm dừng nhạc nền cổ phong" : "Phát nhạc nền cổ phong";
     if (labelNode) {
-      labelNode.textContent = playing ? "Đang phát · Ni Hao" : "Nhạc · Ni Hao";
+      labelNode.textContent = playing ? "Đang phát · Cổ phong" : "Nhạc cổ phong";
     }
   }
 
@@ -75,19 +94,19 @@
     masterGain.connect(ctx.destination);
 
     dryGain = ctx.createGain();
-    dryGain.gain.value = 0.85;
+    dryGain.gain.value = 0.82;
     dryGain.connect(masterGain);
 
-    // Gentle delay echo for wedding-card warmth
+    // Gentle Jiangnan courtyard delay echo
     const delay = ctx.createDelay(1.0);
-    delay.delayTime.value = 0.29;
+    delay.delayTime.value = 0.34;
     const feedback = ctx.createGain();
-    feedback.gain.value = 0.22;
+    feedback.gain.value = 0.24;
     const echoFilter = ctx.createBiquadFilter();
     echoFilter.type = "lowpass";
-    echoFilter.frequency.value = 1500;
+    echoFilter.frequency.value = 1400;
     const wetGain = ctx.createGain();
-    wetGain.gain.value = 0.34;
+    wetGain.gain.value = 0.36;
 
     wetInput = ctx.createGain();
     wetInput.gain.value = 1;
@@ -99,17 +118,17 @@
     wetGain.connect(masterGain);
   }
 
-  function playGuzheng(midi, time) {
+  function playGuzheng(midi, time, peak = 0.4, decay = 1.5) {
     const freq = midiToFreq(midi);
     const filter = ctx.createBiquadFilter();
     filter.type = "lowpass";
-    filter.frequency.setValueAtTime(2400, time);
-    filter.frequency.exponentialRampToValueAtTime(900, time + 1.1);
+    filter.frequency.setValueAtTime(2600, time);
+    filter.frequency.exponentialRampToValueAtTime(850, time + decay * 0.85);
 
     const env = ctx.createGain();
     env.gain.setValueAtTime(0.0001, time);
-    env.gain.exponentialRampToValueAtTime(0.42, time + 0.014);
-    env.gain.exponentialRampToValueAtTime(0.0001, time + 1.35);
+    env.gain.exponentialRampToValueAtTime(peak, time + 0.012);
+    env.gain.exponentialRampToValueAtTime(0.0001, time + decay);
 
     const osc1 = ctx.createOscillator();
     osc1.type = "triangle";
@@ -131,31 +150,55 @@
 
     osc1.start(time);
     osc2.start(time);
-    osc1.stop(time + 1.4);
-    osc2.stop(time + 1.4);
+    osc1.stop(time + decay + 0.05);
+    osc2.stop(time + decay + 0.05);
     osc1.onended = () => {
       env.disconnect();
       filter.disconnect();
     };
   }
 
-  function playMusicBox(midi, time) {
+  function playBambooFlute(midi, time, duration) {
+    const freq = midiToFreq(midi);
     const osc = ctx.createOscillator();
-    const env = ctx.createGain();
     osc.type = "sine";
-    osc.frequency.setValueAtTime(midiToFreq(midi), time);
+    osc.frequency.setValueAtTime(freq, time);
 
+    // Subtle breath vibrato
+    const lfo = ctx.createOscillator();
+    lfo.type = "sine";
+    lfo.frequency.setValueAtTime(5.2, time);
+    const lfoDepth = ctx.createGain();
+    lfoDepth.gain.setValueAtTime(0.0, time);
+    lfoDepth.gain.linearRampToValueAtTime(2.2, time + 0.32);
+    lfo.connect(lfoDepth);
+    lfoDepth.connect(osc.frequency);
+
+    const filter = ctx.createBiquadFilter();
+    filter.type = "lowpass";
+    filter.frequency.setValueAtTime(2200, time);
+
+    const env = ctx.createGain();
     env.gain.setValueAtTime(0.0001, time);
-    env.gain.exponentialRampToValueAtTime(0.14, time + 0.008);
-    env.gain.exponentialRampToValueAtTime(0.0001, time + 1.1);
+    env.gain.exponentialRampToValueAtTime(0.16, time + 0.18);
+    env.gain.setValueAtTime(0.15, time + Math.max(0.2, duration - 0.35));
+    env.gain.exponentialRampToValueAtTime(0.0001, time + duration);
 
-    osc.connect(env);
+    osc.connect(filter);
+    filter.connect(env);
     env.connect(dryGain);
     env.connect(wetInput);
 
     osc.start(time);
-    osc.stop(time + 1.15);
-    osc.onended = () => env.disconnect();
+    lfo.start(time);
+    osc.stop(time + duration + 0.04);
+    lfo.stop(time + duration + 0.04);
+    osc.onended = () => {
+      lfo.disconnect();
+      lfoDepth.disconnect();
+      filter.disconnect();
+      env.disconnect();
+    };
   }
 
   function playWarmPad(midi, time) {
@@ -165,14 +208,14 @@
     osc.frequency.setValueAtTime(midiToFreq(midi), time);
 
     env.gain.setValueAtTime(0.0001, time);
-    env.gain.exponentialRampToValueAtTime(0.24, time + 0.045);
-    env.gain.exponentialRampToValueAtTime(0.0001, time + 1.5);
+    env.gain.exponentialRampToValueAtTime(0.22, time + 0.055);
+    env.gain.exponentialRampToValueAtTime(0.0001, time + 1.65);
 
     osc.connect(env);
     env.connect(dryGain);
 
     osc.start(time);
-    osc.stop(time + 1.55);
+    osc.stop(time + 1.7);
     osc.onended = () => env.disconnect();
   }
 
@@ -180,12 +223,21 @@
     if (!ctx || !isPlaying || document.hidden) return;
     const lookahead = ctx.currentTime + 0.25;
     while (nextStepTime < lookahead) {
-      const idx = stepIndex % melody.length;
-      if (melody[idx] !== null) playGuzheng(melody[idx], nextStepTime);
-      if (bellAccents[idx] !== null) playMusicBox(bellAccents[idx], nextStepTime);
-      if (bassLine[idx] !== null) playWarmPad(bassLine[idx], nextStepTime);
+      const idx = stepIndex % guzhengMelody.length;
+      if (graceNotes[idx] !== undefined) {
+        playGuzheng(graceNotes[idx], Math.max(ctx.currentTime, nextStepTime - 0.065), 0.16, 0.35);
+      }
+      if (guzhengMelody[idx] !== null) {
+        playGuzheng(guzhengMelody[idx], nextStepTime, 0.38, 1.5);
+      }
+      if (fluteNotes[idx] !== undefined) {
+        playBambooFlute(fluteNotes[idx].midi, nextStepTime, fluteNotes[idx].dur);
+      }
+      if (bassLine[idx] !== null) {
+        playWarmPad(bassLine[idx], nextStepTime);
+      }
       nextStepTime += STEP_SEC;
-      stepIndex = (stepIndex + 1) % melody.length;
+      stepIndex = (stepIndex + 1) % guzhengMelody.length;
     }
   }
 
@@ -204,26 +256,11 @@
     }, 35);
   }
 
-  async function startMusic() {
-    if (isPlaying) return true;
-
-    if (customSrc) {
-      if (!audioEl) {
-        audioEl = new Audio(customSrc);
-        audioEl.loop = true;
-        audioEl.volume = 0;
-      }
-      try {
-        await audioEl.play();
-        updateUI(true);
-        fadeAudioElement(0.32);
-        return true;
-      } catch {
-        updateUI(false);
-        return false;
-      }
+  async function startSynthMusic() {
+    if (!AudioEngine) {
+      updateUI(false);
+      return false;
     }
-
     try {
       ensureSynth();
       if (ctx.state === "suspended") {
@@ -245,6 +282,42 @@
       updateUI(false);
       return false;
     }
+  }
+
+  async function startMusic() {
+    if (isPlaying) return true;
+
+    if (customSrc) {
+      if (!audioEl) {
+        audioEl = new Audio(customSrc);
+        audioEl.loop = true;
+        audioEl.volume = 0;
+        audioEl.addEventListener("error", () => {
+          customSrc = "";
+          audioEl = null;
+          if (sessionStorage.getItem(STORAGE_KEY) !== "1") {
+            startSynthMusic();
+          }
+        }, { once: true });
+      }
+      try {
+        await audioEl.play();
+        updateUI(true);
+        fadeAudioElement(0.32);
+        return true;
+      } catch {
+        // If custom audio failed because of missing file, fall back to synth if possible.
+        if (audioEl?.error) {
+          customSrc = "";
+          audioEl = null;
+          return startSynthMusic();
+        }
+        updateUI(false);
+        return false;
+      }
+    }
+
+    return startSynthMusic();
   }
 
   function stopMusic() {
@@ -301,7 +374,7 @@
       return;
     }
     if (isPlaying) {
-      if (audioEl) {
+      if (audioEl && customSrc) {
         audioEl.play().catch(() => {});
       } else if (ctx && masterGain) {
         if (ctx.state === "suspended") await ctx.resume();
