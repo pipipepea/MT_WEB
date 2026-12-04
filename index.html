@@ -14,11 +14,11 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Noto+Serif:ital,wght@0,400;0,600;0,700;1,400&display=swap">
-  <link rel="stylesheet" href="assets/css/style.css?v=23">
-  <link rel="stylesheet" href="assets/css/site-shell.css?v=23">
+  <link rel="stylesheet" href="assets/css/style.css?v=24">
+  <link rel="stylesheet" href="assets/css/site-shell.css?v=24">
   <link rel="stylesheet" href="assets/css/experience.css?v=22">
-  <script src="assets/js/site-tabs.js?v=23" defer></script>
-  <script src="assets/js/site-theme.js?v=9" defer></script>
+  <script src="assets/js/site-tabs.js?v=24" defer></script>
+  <script src="assets/js/site-theme.js?v=10" defer></script>
   <script src="assets/js/site-music.js?v=5" defer></script>
   <script src="assets/js/lesson-bank.js?v=5" defer></script>
   <script src="assets/js/lesson-effects.js?v=8" defer></script>
@@ -84,9 +84,12 @@
               <img src="assets/images/teacher/teacher-minh-thu-cutout.webp?v=2" width="728" height="1222" alt="Minh Thư, giáo viên tiếng Trung" fetchpriority="high" data-enter="3" data-from="right">
             </div>
             <div class="phrase-card" id="season-phrase" data-enter="4" data-from="card-up">
-              <span data-part="han" lang="zh-Hans">你好！</span>
-              <span data-part="pinyin" lang="zh-Latn">Nǐ hǎo!</span>
-              <span data-part="meaning">Xin chào!</span>
+              <div class="phrase-card-body">
+                <span class="phrase-tag" data-part="tag">Lời chào hôm nay</span>
+                <span data-part="han" lang="zh-Hans">你好！</span>
+                <span data-part="pinyin" lang="zh-Latn">Nǐ hǎo!</span>
+                <span data-part="meaning">Xin chào!</span>
+              </div>
             </div>
             <figcaption data-enter="5" data-from="bottom">Nguyễn Thị Minh Thư <span lang="zh-Hans">明书老师</span></figcaption>
           </figure>
@@ -150,69 +153,79 @@
         </div>
         <div class="feedback-highlight">
           <blockquote>“Mình thấy chị xong không biết sao trực giác mách bảo rồi học luôn… Có mấy bạn giới thiệu chị cho bạn bè mà khen dữ quá làm tưởng thuê seeding!”</blockquote>
-          <p class="feedback-sub">Tin nhắn và bài viết thật từ học viên — nhấn vào từng ảnh để xem rõ toàn bộ nội dung.</p>
+          <p class="feedback-sub">Lướt ngang hoặc bấm mũi tên để xem đủ 6 phản hồi — nhấn vào từng ảnh để phóng to.</p>
         </div>
-        <div class="feedback-grid">
-          <figure class="feedback-card">
-            <button type="button" class="feedback-trigger" data-feedback-open data-src="assets/images/feedback/feedback-01.jpg" data-caption="Giới thiệu bạn bè: Khen nhiệt tình đến mức bạn bè tưởng thuê seeding" aria-label="Phóng to ảnh phản hồi 1: Giới thiệu bạn bè">
-              <img class="fb-pos-top" src="assets/images/feedback/feedback-01.jpg" width="718" height="1024" alt="Tin nhắn phản hồi của học viên khen lớp cô Minh Thư nhiệt tình đến mức bạn bè tưởng thuê seeding" loading="lazy">
-              <span class="feedback-zoom-hint" aria-hidden="true">Xem rõ</span>
-            </button>
-            <figcaption>
-              <span class="feedback-tag">Giới thiệu bạn bè</span>
-              <span>Khen nhiệt tình đến mức bạn bè tưởng thuê seeding</span>
-            </figcaption>
-          </figure>
-          <figure class="feedback-card">
-            <button type="button" class="feedback-trigger" data-feedback-open data-src="assets/images/feedback/feedback-02.jpg" data-caption="HSK 3–4 · Dân tự nhiên: Theo sát từng buổi, càng học càng thấy cuốn" aria-label="Phóng to ảnh phản hồi 2: HSK 3–4 Dân tự nhiên">
-              <img class="fb-pos-mid" src="assets/images/feedback/feedback-02.jpg" width="595" height="1024" alt="Cảm nhận của học viên khối tự nhiên rẽ ngang học lên HSK 3 và HSK 4 cùng cô Minh Thư" loading="lazy">
-              <span class="feedback-zoom-hint" aria-hidden="true">Xem rõ</span>
-            </button>
-            <figcaption>
-              <span class="feedback-tag">HSK 3–4 · Dân tự nhiên</span>
-              <span>Theo sát từng buổi, càng học càng thấy cuốn</span>
-            </figcaption>
-          </figure>
-          <figure class="feedback-card">
-            <button type="button" class="feedback-trigger" data-feedback-open data-src="assets/images/feedback/feedback-03.jpg" data-caption="SV Khoa Trung USSH: Dịch sơ cấp đạt 8.5 (A), tiến bộ rõ rệt" aria-label="Phóng to ảnh phản hồi 3: SV Khoa Trung USSH">
-              <img class="fb-pos-top" src="assets/images/feedback/feedback-03.jpg" width="689" height="1024" alt="Bảng điểm và tin nhắn sinh viên Khoa Trung USSH khoe môn dịch sơ cấp đạt 8.5 điểm A" loading="lazy">
-              <span class="feedback-zoom-hint" aria-hidden="true">Xem rõ</span>
-            </button>
-            <figcaption>
-              <span class="feedback-tag">SV Khoa Trung USSH</span>
-              <span>Dịch sơ cấp đạt 8.5 (A), tiến bộ rõ rệt</span>
-            </figcaption>
-          </figure>
-          <figure class="feedback-card">
-            <button type="button" class="feedback-trigger" data-feedback-open data-src="assets/images/feedback/feedback-04.jpg" data-caption="Khảo sát & Cảm nhận: Tài liệu đủ như Doraemon, dạy kỹ và gần gũi" aria-label="Phóng to ảnh phản hồi 4: Khảo sát và cảm nhận">
-              <img class="fb-contain" src="assets/images/feedback/feedback-04.jpg" width="1007" height="1024" alt="Tổng hợp khảo sát lớp học và nhận xét cô Minh Thư chuẩn bị tài liệu đầy đủ như Doraemon" loading="lazy">
-              <span class="feedback-zoom-hint" aria-hidden="true">Xem rõ</span>
-            </button>
-            <figcaption>
-              <span class="feedback-tag">Khảo sát &amp; Cảm nhận</span>
-              <span>Tài liệu đủ như Doraemon, dạy kỹ và gần gũi</span>
-            </figcaption>
-          </figure>
-          <figure class="feedback-card">
-            <button type="button" class="feedback-trigger" data-feedback-open data-src="assets/images/feedback/feedback-05.jpg" data-caption="Thành quả HSK 1: Nét chữ Hán chỉn chu của học viên sắp xong HSK 1" aria-label="Phóng to ảnh phản hồi 5: Thành quả HSK 1">
-              <img class="fb-pos-center" src="assets/images/feedback/feedback-05.jpg" width="648" height="1024" alt="Bài viết tay chữ Hán đẹp và đều nét trên giấy ô ly của học viên sắp hoàn thành HSK 1" loading="lazy">
-              <span class="feedback-zoom-hint" aria-hidden="true">Xem rõ</span>
-            </button>
-            <figcaption>
-              <span class="feedback-tag">Thành quả HSK 1</span>
-              <span>Nét chữ Hán chỉn chu của học viên sắp xong HSK 1</span>
-            </figcaption>
-          </figure>
-          <figure class="feedback-card">
-            <button type="button" class="feedback-trigger" data-feedback-open data-src="assets/images/feedback/feedback-06.jpg" data-caption="Sau 1 tháng học: Thích nghe giảng kinh khủng, nghỉ buổi nào rầu buổi đó" aria-label="Phóng to ảnh phản hồi 6: Sau 1 tháng học">
-              <img class="fb-pos-upper" src="assets/images/feedback/feedback-06.jpg" width="648" height="1024" alt="Tin nhắn học viên sau một tháng theo lớp chia sẻ rất thích nghe giảng và nói được nhiều hơn" loading="lazy">
-              <span class="feedback-zoom-hint" aria-hidden="true">Xem rõ</span>
-            </button>
-            <figcaption>
-              <span class="feedback-tag">Sau 1 tháng học</span>
-              <span>Thích nghe giảng kinh khủng, nghỉ buổi nào rầu buổi đó</span>
-            </figcaption>
-          </figure>
+        <div class="feedback-carousel" id="feedback-carousel" aria-roledescription="carousel" aria-label="Phản hồi từ học viên">
+          <div class="feedback-viewport" id="feedback-viewport" tabindex="0">
+            <div class="feedback-track">
+              <figure class="feedback-card">
+                <button type="button" class="feedback-trigger" data-feedback-open data-src="assets/images/feedback/feedback-01.jpg" data-caption="Giới thiệu bạn bè: Khen nhiệt tình đến mức bạn bè tưởng thuê seeding" aria-label="Phóng to ảnh phản hồi 1: Giới thiệu bạn bè">
+                  <img class="fb-pos-top" src="assets/images/feedback/feedback-01.jpg" width="718" height="1024" alt="Tin nhắn phản hồi của học viên khen lớp cô Minh Thư nhiệt tình đến mức bạn bè tưởng thuê seeding" loading="lazy">
+                  <span class="feedback-zoom-hint" aria-hidden="true">Xem rõ</span>
+                </button>
+                <figcaption>
+                  <span class="feedback-tag">Giới thiệu bạn bè</span>
+                  <span>Khen nhiệt tình đến mức bạn bè tưởng thuê seeding</span>
+                </figcaption>
+              </figure>
+              <figure class="feedback-card">
+                <button type="button" class="feedback-trigger" data-feedback-open data-src="assets/images/feedback/feedback-02.jpg" data-caption="HSK 3–4 · Dân tự nhiên: Theo sát từng buổi, càng học càng thấy cuốn" aria-label="Phóng to ảnh phản hồi 2: HSK 3–4 Dân tự nhiên">
+                  <img class="fb-pos-mid" src="assets/images/feedback/feedback-02.jpg" width="595" height="1024" alt="Cảm nhận của học viên khối tự nhiên rẽ ngang học lên HSK 3 và HSK 4 cùng cô Minh Thư" loading="lazy">
+                  <span class="feedback-zoom-hint" aria-hidden="true">Xem rõ</span>
+                </button>
+                <figcaption>
+                  <span class="feedback-tag">HSK 3–4 · Dân tự nhiên</span>
+                  <span>Theo sát từng buổi, càng học càng thấy cuốn</span>
+                </figcaption>
+              </figure>
+              <figure class="feedback-card">
+                <button type="button" class="feedback-trigger" data-feedback-open data-src="assets/images/feedback/feedback-03.jpg" data-caption="SV Khoa Trung USSH: Dịch sơ cấp đạt 8.5 (A), tiến bộ rõ rệt" aria-label="Phóng to ảnh phản hồi 3: SV Khoa Trung USSH">
+                  <img class="fb-pos-top" src="assets/images/feedback/feedback-03.jpg" width="689" height="1024" alt="Bảng điểm và tin nhắn sinh viên Khoa Trung USSH khoe môn dịch sơ cấp đạt 8.5 điểm A" loading="lazy">
+                  <span class="feedback-zoom-hint" aria-hidden="true">Xem rõ</span>
+                </button>
+                <figcaption>
+                  <span class="feedback-tag">SV Khoa Trung USSH</span>
+                  <span>Dịch sơ cấp đạt 8.5 (A), tiến bộ rõ rệt</span>
+                </figcaption>
+              </figure>
+              <figure class="feedback-card">
+                <button type="button" class="feedback-trigger" data-feedback-open data-src="assets/images/feedback/feedback-04.jpg" data-caption="Khảo sát & Cảm nhận: Tài liệu đủ như Doraemon, dạy kỹ và gần gũi" aria-label="Phóng to ảnh phản hồi 4: Khảo sát và cảm nhận">
+                  <img class="fb-contain" src="assets/images/feedback/feedback-04.jpg" width="1007" height="1024" alt="Tổng hợp khảo sát lớp học và nhận xét cô Minh Thư chuẩn bị tài liệu đầy đủ như Doraemon" loading="lazy">
+                  <span class="feedback-zoom-hint" aria-hidden="true">Xem rõ</span>
+                </button>
+                <figcaption>
+                  <span class="feedback-tag">Khảo sát &amp; Cảm nhận</span>
+                  <span>Tài liệu đủ như Doraemon, dạy kỹ và gần gũi</span>
+                </figcaption>
+              </figure>
+              <figure class="feedback-card">
+                <button type="button" class="feedback-trigger" data-feedback-open data-src="assets/images/feedback/feedback-05.jpg" data-caption="Thành quả HSK 1: Nét chữ Hán chỉn chu của học viên sắp xong HSK 1" aria-label="Phóng to ảnh phản hồi 5: Thành quả HSK 1">
+                  <img class="fb-pos-center" src="assets/images/feedback/feedback-05.jpg" width="648" height="1024" alt="Bài viết tay chữ Hán đẹp và đều nét trên giấy ô ly của học viên sắp hoàn thành HSK 1" loading="lazy">
+                  <span class="feedback-zoom-hint" aria-hidden="true">Xem rõ</span>
+                </button>
+                <figcaption>
+                  <span class="feedback-tag">Thành quả HSK 1</span>
+                  <span>Nét chữ Hán chỉn chu của học viên sắp xong HSK 1</span>
+                </figcaption>
+              </figure>
+              <figure class="feedback-card">
+                <button type="button" class="feedback-trigger" data-feedback-open data-src="assets/images/feedback/feedback-06.jpg" data-caption="Sau 1 tháng học: Thích nghe giảng kinh khủng, nghỉ buổi nào rầu buổi đó" aria-label="Phóng to ảnh phản hồi 6: Sau 1 tháng học">
+                  <img class="fb-pos-upper" src="assets/images/feedback/feedback-06.jpg" width="648" height="1024" alt="Tin nhắn học viên sau một tháng theo lớp chia sẻ rất thích nghe giảng và nói được nhiều hơn" loading="lazy">
+                  <span class="feedback-zoom-hint" aria-hidden="true">Xem rõ</span>
+                </button>
+                <figcaption>
+                  <span class="feedback-tag">Sau 1 tháng học</span>
+                  <span>Thích nghe giảng kinh khủng, nghỉ buổi nào rầu buổi đó</span>
+                </figcaption>
+              </figure>
+            </div>
+          </div>
+          <div class="feedback-carousel-controls">
+            <button type="button" class="feedback-nav-btn is-prev" id="feedback-prev" aria-label="Xem phản hồi trước">‹</button>
+            <div class="feedback-dots" id="feedback-dots" role="tablist" aria-label="Chọn thẻ phản hồi"></div>
+            <span class="feedback-slide-status" id="feedback-slide-status" aria-live="polite">1 / 6</span>
+            <button type="button" class="feedback-nav-btn is-next" id="feedback-next" aria-label="Xem phản hồi tiếp theo">›</button>
+          </div>
         </div>
         <div class="feedback-footer-cta">
           <span>Học viên lớp giao tiếp, viết chữ &amp; luyện thi HSK 1–4</span>

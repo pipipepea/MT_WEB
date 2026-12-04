@@ -228,6 +228,7 @@
         panel.dataset.panelState = "enter";
         if (blocks.length) animateVisibleBlocks(blocks);
         playTypewriters(panel);
+        document.dispatchEvent(new CustomEvent("mt:panel-enter", { detail: { id: panel.id } }));
       }
     });
   }
@@ -536,5 +537,157 @@
         closeLightbox();
       }
     });
+  }
+
+  const carousel = document.querySelector("#feedback-carousel");
+  const viewport = document.querySelector("#feedback-viewport");
+  const teacherPanel = document.querySelector("#gioi-thieu");
+  if (carousel && viewport) {
+    const cards = [...carousel.querySelectorAll(".feedback-card")];
+    const prevSlideBtn = document.querySelector("#feedback-prev");
+    const nextSlideBtn = document.querySelector("#feedback-next");
+    const dotsWrap = document.querySelector("#feedback-dots");
+    const slideStatus = document.querySelector("#feedback-slide-status");
+
+    if (cards.length) {
+      let currentSlide = 0;
+      let dotButtons = [];
+      let scrollRaf = null;
+      let autoSlideTimer = null;
+      let pointerPaused = false;
+
+      if (dotsWrap) {
+        dotButtons = cards.map((_, idx) => {
+          const dot = document.createElement("button");
+          dot.type = "button";
+          dot.className = "feedback-dot";
+          dot.setAttribute("role", "tab");
+          dot.setAttribute("aria-selected", String(idx === 0));
+          dot.setAttribute("aria-label", `Xem phản hồi ${idx + 1}`);
+          dot.addEventListener("click", () => {
+            scrollToCard(idx);
+            restartAutoSlide();
+          });
+          dotsWrap.append(dot);
+          return dot;
+        });
+      }
+
+      function getStepWidth() {
+        if (cards.length >= 2) {
+          const diff = cards[1].offsetLeft - cards[0].offsetLeft;
+          if (diff > 0) return diff;
+        }
+        return cards[0].offsetWidth + 16;
+      }
+
+      function setActiveDot(index) {
+        currentSlide = Math.max(0, Math.min(cards.length - 1, index));
+        dotButtons.forEach((dot, pos) => {
+          dot.setAttribute("aria-selected", String(pos === currentSlide));
+        });
+        if (slideStatus) {
+          slideStatus.textContent = `${currentSlide + 1} / ${cards.length}`;
+        }
+      }
+
+      function scrollToCard(index) {
+        const clamped = ((index % cards.length) + cards.length) % cards.length;
+        const step = getStepWidth();
+        const maxScroll = Math.max(0, viewport.scrollWidth - viewport.clientWidth);
+        const targetLeft = clamped === 0 ? 0 : Math.min(maxScroll, clamped * step);
+        setActiveDot(clamped);
+        viewport.scrollTo({ left: targetLeft, behavior: "smooth" });
+      }
+
+      function stepCarousel(delta) {
+        const step = getStepWidth();
+        const maxScroll = Math.max(0, viewport.scrollWidth - viewport.clientWidth);
+        if (maxScroll <= 4) return;
+        if (delta > 0) {
+          if (viewport.scrollLeft >= maxScroll - 8) {
+            setActiveDot(0);
+            viewport.scrollTo({ left: 0, behavior: "smooth" });
+          } else {
+            const nextLeft = Math.min(maxScroll, viewport.scrollLeft + step);
+            setActiveDot(Math.round(nextLeft / step));
+            viewport.scrollTo({ left: nextLeft, behavior: "smooth" });
+          }
+        } else {
+          if (viewport.scrollLeft <= 8) {
+            const lastIdx = Math.min(cards.length - 1, Math.round(maxScroll / step));
+            setActiveDot(lastIdx);
+            viewport.scrollTo({ left: maxScroll, behavior: "smooth" });
+          } else {
+            const prevLeft = Math.max(0, viewport.scrollLeft - step);
+            setActiveDot(Math.round(prevLeft / step));
+            viewport.scrollTo({ left: prevLeft, behavior: "smooth" });
+          }
+        }
+      }
+
+      function stopAutoSlide() {
+        window.clearInterval(autoSlideTimer);
+        autoSlideTimer = null;
+      }
+
+      function canAutoSlide() {
+        return !pointerPaused
+          && !document.hidden
+          && (!teacherPanel || !teacherPanel.hidden)
+          && !(lightbox && (lightbox.open || lightbox.hasAttribute("open")));
+      }
+
+      function restartAutoSlide() {
+        stopAutoSlide();
+        if (!canAutoSlide()) return;
+        autoSlideTimer = window.setInterval(() => {
+          if (canAutoSlide()) stepCarousel(1);
+        }, 4800);
+      }
+
+      prevSlideBtn?.addEventListener("click", () => {
+        stepCarousel(-1);
+        restartAutoSlide();
+      });
+      nextSlideBtn?.addEventListener("click", () => {
+        stepCarousel(1);
+        restartAutoSlide();
+      });
+
+      viewport.addEventListener("scroll", () => {
+        window.cancelAnimationFrame(scrollRaf);
+        scrollRaf = window.requestAnimationFrame(() => {
+          const step = getStepWidth();
+          if (step > 0) {
+            setActiveDot(Math.round(viewport.scrollLeft / step));
+          }
+        });
+      }, { passive: true });
+
+      carousel.addEventListener("mouseenter", () => { pointerPaused = true; stopAutoSlide(); });
+      carousel.addEventListener("mouseleave", () => { pointerPaused = false; restartAutoSlide(); });
+      carousel.addEventListener("focusin", () => { pointerPaused = true; stopAutoSlide(); });
+      carousel.addEventListener("focusout", event => {
+        if (!carousel.contains(event.relatedTarget)) {
+          pointerPaused = false;
+          restartAutoSlide();
+        }
+      });
+      carousel.addEventListener("touchstart", () => { pointerPaused = true; stopAutoSlide(); }, { passive: true });
+      carousel.addEventListener("touchend", () => { pointerPaused = false; restartAutoSlide(); }, { passive: true });
+
+      document.addEventListener("mt:panel-enter", event => {
+        if (event.detail?.id === "gioi-thieu") restartAutoSlide();
+        else stopAutoSlide();
+      });
+      document.addEventListener("visibilitychange", () => {
+        if (document.hidden) stopAutoSlide();
+        else restartAutoSlide();
+      });
+
+      setActiveDot(0);
+      restartAutoSlide();
+    }
   }
 })();
