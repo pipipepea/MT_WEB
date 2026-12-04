@@ -16,7 +16,7 @@ Trang giới thiệu lớp tiếng Trung HSK 1–4 của cô Minh Thư, có ph�
 - `assets/js/site-tabs.js` — chuyển tab, điều hướng bàn phím, hộp xem phóng to ảnh phản hồi và căn vị trí liên kết khi thanh đầu trang được ghim.
 - `assets/js/site-theme.js` — chọn màu và câu tiếng Trung theo mùa hoặc ngày lễ, dựa trên giờ Việt Nam. Tết Nguyên đán và Trung thu dùng lịch âm có sẵn của trình duyệt, có thể ghi đè ngày khi lịch Việt Nam khác. Mùng 1 Tết Đinh Mùi dùng ngày 6/2/2027 theo [thông báo của Bộ Nội vụ](https://moha.gov.vn/nghi-quyet-tw4/tin-tuc/thong-bao-lich-nghi-tet-am-lich-quoc-khanh-nam-2027---id19741).
 - `assets/audio/su-thanh-hoa.mp3` — nhạc nền *Sứ Thanh Hoa*.
-- `assets/images/feedback-01.jpg` — ảnh phản hồi của học viên trong mục giới thiệu.
+- `assets/images/feedback-01.jpg`–`feedback-06.jpg` — bộ 6 ảnh phản hồi và thành quả của học viên trong mục giới thiệu.
 - `assets/images/teacher-minh-thu-cutout.webp` — ảnh giáo viên đã tách nền, chạy viền bo vàng-kem và tối ưu dung lượng (từ bản gốc `teacher-minh-thu.jpg`).
 - `assets/images/china-top-wall.svg`, `assets/images/china-bottom-scroll.svg` — tranh vector phong cách thư pháp – thủy mặc Vạn Lý Trường Thành và kiến trúc Trung Hoa cho đầu trang và cuối trang.
 

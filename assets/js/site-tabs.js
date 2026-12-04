@@ -439,15 +439,20 @@
 
   const lightbox = document.querySelector("#feedback-lightbox");
   if (lightbox instanceof HTMLDialogElement) {
+    const feedbackTriggers = [...document.querySelectorAll("[data-feedback-open]")];
     const lightboxImg = lightbox.querySelector("#feedback-lightbox-img");
     const lightboxCaption = lightbox.querySelector("#feedback-lightbox-caption");
+    const lightboxCount = lightbox.querySelector("#feedback-lightbox-count");
     const closeBtn = lightbox.querySelector(".feedback-lightbox-close");
+    const prevBtn = lightbox.querySelector(".feedback-lightbox-nav.is-prev");
+    const nextBtn = lightbox.querySelector(".feedback-lightbox-nav.is-next");
+    let activeFeedbackIndex = 0;
 
-    document.addEventListener("click", event => {
-      const trigger = event.target instanceof Element
-        ? event.target.closest("[data-feedback-open]")
-        : null;
-      if (!trigger) return;
+    function openFeedbackAt(index) {
+      if (!feedbackTriggers.length) return;
+      const total = feedbackTriggers.length;
+      activeFeedbackIndex = ((index % total) + total) % total;
+      const trigger = feedbackTriggers[activeFeedbackIndex];
       const src = trigger.getAttribute("data-src");
       const thumbImg = trigger.querySelector("img");
       const caption = trigger.getAttribute("data-caption") || "";
@@ -458,12 +463,38 @@
       if (lightboxCaption) {
         lightboxCaption.textContent = caption;
       }
-      lightbox.showModal();
+      if (lightboxCount) {
+        lightboxCount.textContent = `${activeFeedbackIndex + 1} / ${total}`;
+      }
+      if (!lightbox.open) {
+        lightbox.showModal();
+      }
+    }
+
+    document.addEventListener("click", event => {
+      const trigger = event.target instanceof Element
+        ? event.target.closest("[data-feedback-open]")
+        : null;
+      if (!trigger) return;
+      const idx = feedbackTriggers.indexOf(trigger);
+      openFeedbackAt(idx >= 0 ? idx : 0);
     });
 
+    prevBtn?.addEventListener("click", () => openFeedbackAt(activeFeedbackIndex - 1));
+    nextBtn?.addEventListener("click", () => openFeedbackAt(activeFeedbackIndex + 1));
     closeBtn?.addEventListener("click", () => lightbox.close());
     lightbox.addEventListener("click", event => {
       if (event.target === lightbox) lightbox.close();
+    });
+    document.addEventListener("keydown", event => {
+      if (!lightbox.open) return;
+      if (event.key === "ArrowLeft") {
+        event.preventDefault();
+        openFeedbackAt(activeFeedbackIndex - 1);
+      } else if (event.key === "ArrowRight") {
+        event.preventDefault();
+        openFeedbackAt(activeFeedbackIndex + 1);
+      }
     });
   }
 })();
