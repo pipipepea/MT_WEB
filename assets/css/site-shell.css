@@ -183,15 +183,15 @@ main[data-tabs-enabled] > [role="tabpanel"][data-panel-state="enter"] {
   transform: translate3d(0, 4.2rem, 0) rotate(7deg) scale(.94);
 }
 .phrase-card[data-from="card-up"][data-enter-state="visible"] {
-  transform-origin: 50% 10%;
+  transform-origin: 50% 6%;
   animation:
     card-rise-in .68s cubic-bezier(.22, 1, .36, 1) .38s both,
-    card-gentle-sway 4.4s ease-in-out 1.15s infinite;
+    card-gentle-sway 5.6s ease-in-out 1.15s infinite;
 }
 @keyframes card-gentle-sway {
-  0%, 100% { transform: translate3d(0, 0, 0) rotate(4deg); }
-  25% { transform: translate3d(4px, -2px, 0) rotate(6.2deg); }
-  75% { transform: translate3d(-4px, 1px, 0) rotate(1.8deg); }
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(3.2deg); }
+  25% { transform: translate3d(2.5px, -1px, 0) rotate(4.6deg); }
+  75% { transform: translate3d(-2.5px, 1px, 0) rotate(1.8deg); }
 }
 @keyframes wedding-glide-in {
   0% {
@@ -224,7 +224,7 @@ main[data-tabs-enabled] > [role="tabpanel"][data-panel-state="enter"] {
   }
   100% {
     opacity: 1;
-    transform: translate3d(0, 0, 0) rotate(4deg) scale(1);
+    transform: translate3d(0, 0, 0) rotate(3.2deg) scale(1);
   }
 }
 @keyframes fade-in {

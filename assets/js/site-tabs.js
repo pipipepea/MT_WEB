@@ -6,7 +6,7 @@
   const main = document.querySelector("#main");
   if (!tablist || !header || !main) return;
   const tabsWrap = tablist.parentElement;
-  const tabs = [...tablist.querySelectorAll("a")];
+  const tabs = [...tablist.querySelectorAll("a:not([hidden])")];
   const panels = tabs.map(tab => document.querySelector(tab.hash));
   if (!tabs.length || panels.some(panel => !panel)) return;
 
@@ -450,10 +450,12 @@
   syncAddress(true);
   updateTabOverflow();
 
+  let suppressFeedbackClick = false;
+  let onLightboxStateChange = null;
   const lightbox = document.querySelector("#feedback-lightbox");
   if (lightbox instanceof HTMLElement) {
     const FEEDBACK_SRC_RE = /^assets\/images\/feedback\/[a-z0-9_-]+\.(?:jpe?g|png|webp)$/i;
-    const feedbackTriggers = [...document.querySelectorAll("[data-feedback-open]")];
+    const feedbackTriggers = [...document.querySelectorAll("[data-feedback-open]:not([data-clone])")];
     const lightboxImg = lightbox.querySelector("#feedback-lightbox-img");
     const lightboxCaption = lightbox.querySelector("#feedback-lightbox-caption");
     const lightboxCount = lightbox.querySelector("#feedback-lightbox-count");
@@ -472,6 +474,7 @@
         lightboxImg.removeAttribute("src");
         lightboxImg.alt = "";
       }
+      if (typeof onLightboxStateChange === "function") onLightboxStateChange(false);
     }
 
     function closeLightbox() {
@@ -506,14 +509,17 @@
         if (supportsModal) lightbox.showModal();
         else lightbox.setAttribute("open", "");
       }
+      if (typeof onLightboxStateChange === "function") onLightboxStateChange(true);
     }
 
     document.addEventListener("click", event => {
+      if (suppressFeedbackClick) return;
       const trigger = event.target instanceof Element
         ? event.target.closest("[data-feedback-open]")
         : null;
       if (!trigger) return;
-      const idx = feedbackTriggers.indexOf(trigger);
+      const attrIdx = Number(trigger.getAttribute("data-feedback-index"));
+      const idx = Number.isInteger(attrIdx) && attrIdx >= 0 ? attrIdx : feedbackTriggers.indexOf(trigger);
       openFeedbackAt(idx >= 0 ? idx : 0);
     });
 
@@ -541,153 +547,183 @@
 
   const carousel = document.querySelector("#feedback-carousel");
   const viewport = document.querySelector("#feedback-viewport");
+  const track = carousel?.querySelector(".feedback-track");
   const teacherPanel = document.querySelector("#gioi-thieu");
-  if (carousel && viewport) {
-    const cards = [...carousel.querySelectorAll(".feedback-card")];
-    const prevSlideBtn = document.querySelector("#feedback-prev");
-    const nextSlideBtn = document.querySelector("#feedback-next");
-    const dotsWrap = document.querySelector("#feedback-dots");
-    const slideStatus = document.querySelector("#feedback-slide-status");
-
-    if (cards.length) {
-      let currentSlide = 0;
-      let dotButtons = [];
-      let scrollRaf = null;
-      let autoSlideTimer = null;
-      let pointerPaused = false;
-
-      if (dotsWrap) {
-        dotButtons = cards.map((_, idx) => {
-          const dot = document.createElement("button");
-          dot.type = "button";
-          dot.className = "feedback-dot";
-          dot.setAttribute("role", "tab");
-          dot.setAttribute("aria-selected", String(idx === 0));
-          dot.setAttribute("aria-label", `Xem phản hồi ${idx + 1}`);
-          dot.addEventListener("click", () => {
-            scrollToCard(idx);
-            restartAutoSlide();
-          });
-          dotsWrap.append(dot);
-          return dot;
-        });
-      }
-
-      function getStepWidth() {
-        if (cards.length >= 2) {
-          const diff = cards[1].offsetLeft - cards[0].offsetLeft;
-          if (diff > 0) return diff;
+  if (carousel && viewport && track) {
+    const originalCards = [...track.querySelectorAll(".feedback-card")];
+    if (originalCards.length) {
+      originalCards.forEach((card, idx) => {
+        const clone = card.cloneNode(true);
+        clone.dataset.clone = "true";
+        clone.setAttribute("aria-hidden", "true");
+        const cloneBtn = clone.querySelector("[data-feedback-open]");
+        if (cloneBtn) {
+          cloneBtn.dataset.clone = "true";
+          cloneBtn.dataset.feedbackIndex = String(idx);
+          cloneBtn.tabIndex = -1;
         }
-        return cards[0].offsetWidth + 16;
-      }
+        track.append(clone);
+      });
 
-      function setActiveDot(index) {
-        currentSlide = Math.max(0, Math.min(cards.length - 1, index));
-        dotButtons.forEach((dot, pos) => {
-          dot.setAttribute("aria-selected", String(pos === currentSlide));
-        });
-        if (slideStatus) {
-          slideStatus.textContent = `${currentSlide + 1} / ${cards.length}`;
+      const firstClone = track.querySelector('[data-clone="true"]');
+      let rafId = null;
+      let lastTime = 0;
+      let scrollPos = 0;
+      let pausedByHover = false;
+      let pausedByFocus = false;
+      let pausedByTouchOrWheel = false;
+      let pausedByLightbox = false;
+      let resumeTimer = null;
+      let dragging = false;
+      let moved = false;
+      let dragStartX = 0;
+      let dragStartScroll = 0;
+      let suppressTimer = null;
+
+      function getLoopWidth() {
+        if (firstClone && originalCards[0]) {
+          const w = firstClone.offsetLeft - originalCards[0].offsetLeft;
+          if (w > 0) return w;
         }
+        return track.scrollWidth / 2;
       }
 
-      function scrollToCard(index) {
-        const clamped = ((index % cards.length) + cards.length) % cards.length;
-        const step = getStepWidth();
-        const maxScroll = Math.max(0, viewport.scrollWidth - viewport.clientWidth);
-        const targetLeft = clamped === 0 ? 0 : Math.min(maxScroll, clamped * step);
-        setActiveDot(clamped);
-        viewport.scrollTo({ left: targetLeft, behavior: "smooth" });
-      }
-
-      function stepCarousel(delta) {
-        const step = getStepWidth();
-        const maxScroll = Math.max(0, viewport.scrollWidth - viewport.clientWidth);
-        if (maxScroll <= 4) return;
-        if (delta > 0) {
-          if (viewport.scrollLeft >= maxScroll - 8) {
-            setActiveDot(0);
-            viewport.scrollTo({ left: 0, behavior: "smooth" });
-          } else {
-            const nextLeft = Math.min(maxScroll, viewport.scrollLeft + step);
-            setActiveDot(Math.round(nextLeft / step));
-            viewport.scrollTo({ left: nextLeft, behavior: "smooth" });
-          }
-        } else {
-          if (viewport.scrollLeft <= 8) {
-            const lastIdx = Math.min(cards.length - 1, Math.round(maxScroll / step));
-            setActiveDot(lastIdx);
-            viewport.scrollTo({ left: maxScroll, behavior: "smooth" });
-          } else {
-            const prevLeft = Math.max(0, viewport.scrollLeft - step);
-            setActiveDot(Math.round(prevLeft / step));
-            viewport.scrollTo({ left: prevLeft, behavior: "smooth" });
-          }
-        }
-      }
-
-      function stopAutoSlide() {
-        window.clearInterval(autoSlideTimer);
-        autoSlideTimer = null;
-      }
-
-      function canAutoSlide() {
-        return !pointerPaused
+      function canGlide() {
+        return !pausedByHover
+          && !pausedByFocus
+          && !pausedByTouchOrWheel
+          && !pausedByLightbox
+          && !dragging
           && !document.hidden
-          && (!teacherPanel || !teacherPanel.hidden)
-          && !(lightbox && (lightbox.open || lightbox.hasAttribute("open")));
+          && (!teacherPanel || !teacherPanel.hidden);
       }
 
-      function restartAutoSlide() {
-        stopAutoSlide();
-        if (!canAutoSlide()) return;
-        autoSlideTimer = window.setInterval(() => {
-          if (canAutoSlide()) stepCarousel(1);
-        }, 4800);
+      function stopGlide() {
+        if (rafId !== null) {
+          window.cancelAnimationFrame(rafId);
+          rafId = null;
+        }
+        lastTime = 0;
       }
 
-      prevSlideBtn?.addEventListener("click", () => {
-        stepCarousel(-1);
-        restartAutoSlide();
-      });
-      nextSlideBtn?.addEventListener("click", () => {
-        stepCarousel(1);
-        restartAutoSlide();
-      });
+      function stepGlide(now) {
+        if (!canGlide()) {
+          rafId = null;
+          lastTime = 0;
+          return;
+        }
+        if (!lastTime) lastTime = now;
+        const dt = Math.min(0.05, (now - lastTime) / 1000);
+        lastTime = now;
 
-      viewport.addEventListener("scroll", () => {
-        window.cancelAnimationFrame(scrollRaf);
-        scrollRaf = window.requestAnimationFrame(() => {
-          const step = getStepWidth();
-          if (step > 0) {
-            setActiveDot(Math.round(viewport.scrollLeft / step));
-          }
-        });
-      }, { passive: true });
+        const loopWidth = getLoopWidth();
+        if (loopWidth > 0) {
+          scrollPos += 28 * dt;
+          while (scrollPos >= loopWidth) scrollPos -= loopWidth;
+          viewport.scrollLeft = scrollPos;
+        }
+        rafId = window.requestAnimationFrame(stepGlide);
+      }
 
-      carousel.addEventListener("mouseenter", () => { pointerPaused = true; stopAutoSlide(); });
-      carousel.addEventListener("mouseleave", () => { pointerPaused = false; restartAutoSlide(); });
-      carousel.addEventListener("focusin", () => { pointerPaused = true; stopAutoSlide(); });
+      function startGlide(syncFromDom = false) {
+        if (syncFromDom) {
+          const loopWidth = getLoopWidth();
+          scrollPos = loopWidth > 0 ? viewport.scrollLeft % loopWidth : viewport.scrollLeft;
+          viewport.scrollLeft = scrollPos;
+        }
+        if (!canGlide()) return;
+        if (rafId === null) {
+          lastTime = 0;
+          rafId = window.requestAnimationFrame(stepGlide);
+        }
+      }
+
+      function scheduleResume(delayMs = 1200) {
+        window.clearTimeout(resumeTimer);
+        resumeTimer = window.setTimeout(() => {
+          pausedByTouchOrWheel = false;
+          startGlide(true);
+        }, delayMs);
+      }
+
+      onLightboxStateChange = open => {
+        pausedByLightbox = open;
+        if (open) stopGlide();
+        else startGlide(true);
+      };
+
+      carousel.addEventListener("mouseenter", () => { pausedByHover = true; stopGlide(); });
+      carousel.addEventListener("mouseleave", () => { pausedByHover = false; startGlide(true); });
+      carousel.addEventListener("focusin", () => { pausedByFocus = true; stopGlide(); });
       carousel.addEventListener("focusout", event => {
         if (!carousel.contains(event.relatedTarget)) {
-          pointerPaused = false;
-          restartAutoSlide();
+          pausedByFocus = false;
+          startGlide(true);
         }
       });
-      carousel.addEventListener("touchstart", () => { pointerPaused = true; stopAutoSlide(); }, { passive: true });
-      carousel.addEventListener("touchend", () => { pointerPaused = false; restartAutoSlide(); }, { passive: true });
+
+      viewport.addEventListener("touchstart", () => {
+        pausedByTouchOrWheel = true;
+        window.clearTimeout(resumeTimer);
+        stopGlide();
+      }, { passive: true });
+      viewport.addEventListener("touchend", () => scheduleResume(1200), { passive: true });
+      viewport.addEventListener("wheel", () => {
+        pausedByTouchOrWheel = true;
+        stopGlide();
+        scheduleResume(1200);
+      }, { passive: true });
+
+      viewport.addEventListener("pointerdown", event => {
+        if (event.pointerType === "touch" || event.button !== 0) return;
+        dragging = true;
+        moved = false;
+        dragStartX = event.clientX;
+        dragStartScroll = viewport.scrollLeft;
+        stopGlide();
+      });
+
+      window.addEventListener("pointermove", event => {
+        if (!dragging) return;
+        const dx = event.clientX - dragStartX;
+        if (!moved && Math.abs(dx) > 6) {
+          moved = true;
+          viewport.classList.add("is-dragging");
+        }
+        if (moved) {
+          viewport.scrollLeft = dragStartScroll - dx;
+        }
+      });
+
+      window.addEventListener("pointerup", () => {
+        if (!dragging) return;
+        dragging = false;
+        viewport.classList.remove("is-dragging");
+        if (moved) {
+          suppressFeedbackClick = true;
+          window.clearTimeout(suppressTimer);
+          suppressTimer = window.setTimeout(() => { suppressFeedbackClick = false; }, 120);
+        }
+        startGlide(true);
+      });
+
+      window.addEventListener("pointercancel", () => {
+        if (!dragging) return;
+        dragging = false;
+        viewport.classList.remove("is-dragging");
+        startGlide(true);
+      });
 
       document.addEventListener("mt:panel-enter", event => {
-        if (event.detail?.id === "gioi-thieu") restartAutoSlide();
-        else stopAutoSlide();
+        if (event.detail?.id === "gioi-thieu") startGlide(true);
+        else stopGlide();
       });
       document.addEventListener("visibilitychange", () => {
-        if (document.hidden) stopAutoSlide();
-        else restartAutoSlide();
+        if (document.hidden) stopGlide();
+        else startGlide(true);
       });
 
-      setActiveDot(0);
-      restartAutoSlide();
+      startGlide(false);
     }
   }
 })();

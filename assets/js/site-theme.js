@@ -170,7 +170,7 @@
     const now = new Date();
     const scene = findScene(now);
     const [label, han, pinyin, meaning] = scene.phrase;
-    const eventBadge = scene.banner ?? (scene.offset > 0 ? `Sắp tới · ${label}` : label);
+    const eventBadge = scene.offset > 0 ? `Sắp đến ${label}` : (scene.banner ?? label);
     document.body.dataset.season = scene.skin;
     if (currentSeason) {
       currentSeason.textContent = eventBadge;

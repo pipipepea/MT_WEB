@@ -3,23 +3,24 @@
 (() => {
 const goalMessages = {
   start: {
-    text: "Bạn có thể bắt đầu bằng 你好 (nǐ hǎo), nghĩa là “xin chào”.",
+    text: "Bạn có thể bắt đầu từ Pinyin, 4 thanh điệu và câu chào 你好 (nǐ hǎo).",
     links: [
-      { label: "Chơi thử 5 câu ngay →", href: "#hoc-thu" },
-      { label: "Xem lộ trình HSK 1 →", href: "#khoa-hoc" }
+      { label: "Xem lộ trình HSK 1 →", href: "#khoa-hoc" },
+      { label: "Nhắn hỏi lịch học →", href: "#lien-he" }
     ]
   },
   speak: {
-    text: "Thử ghép một câu gọi trà sữa hoặc giới thiệu bản thân. Lớp giao tiếp còn luyện hỏi giá và trò chuyện khi đi du lịch.",
+    text: "Lớp giao tiếp rèn phản xạ từ gọi món, hỏi giá đến trò chuyện du lịch và công việc hằng ngày.",
     links: [
-      { label: "Vào mục Học thử →", href: "#hoc-thu" }
+      { label: "Xem học phí & hình thức →", href: "#hoc-phi" },
+      { label: "Nhắn hỏi lịch học →", href: "#lien-he" }
     ]
   },
   exam: {
-    text: "Thử phần chọn từ để ôn cấu trúc câu, hoặc khám phá lộ trình theo từng cấp từ HSK 1 đến HSK 4.",
+    text: "Bạn có thể xem lộ trình chi tiết từng cấp từ HSK 1 đến HSK 4 hoặc hỏi lịch ôn thi cùng mình.",
     links: [
-      { label: "Luyện chọn từ →", href: "#hoc-thu" },
-      { label: "Xem lộ trình HSK →", href: "#khoa-hoc" }
+      { label: "Xem lộ trình HSK 1–4 →", href: "#khoa-hoc" },
+      { label: "Đăng ký tư vấn →", href: "#lien-he" }
     ]
   }
 };

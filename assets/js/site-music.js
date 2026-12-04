@@ -100,7 +100,11 @@
     isPlaying = playing;
     toggle.setAttribute("aria-pressed", String(playing));
     toggle.dataset.state = playing ? "playing" : "paused";
-    toggle.title = playing ? `Tạm dừng nhạc nền ${musicName}` : `Phát nhạc nền ${musicName}`;
+    const statusText = playing
+      ? `Đang phát nhạc nền ${musicName} — nhấn để tắt`
+      : `Phát nhạc nền ${musicName}`;
+    toggle.title = statusText;
+    toggle.setAttribute("aria-label", statusText);
     if (labelNode) {
       labelNode.textContent = playing ? `Đang phát · ${musicName}` : musicName;
     }
