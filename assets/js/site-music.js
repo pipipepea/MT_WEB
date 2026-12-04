@@ -12,6 +12,7 @@
 
   const STORAGE_KEY = "mt-bgm-muted";
   const labelNode = toggle.querySelector(".music-label");
+  const musicName = toggle.dataset.musicName?.trim() || "Sứ Thanh Hoa";
 
   let isPlaying = false;
   let audioEl = null;
@@ -80,9 +81,9 @@
     isPlaying = playing;
     toggle.setAttribute("aria-pressed", String(playing));
     toggle.dataset.state = playing ? "playing" : "paused";
-    toggle.title = playing ? "Tạm dừng nhạc nền cổ phong" : "Phát nhạc nền cổ phong";
+    toggle.title = playing ? `Tạm dừng nhạc nền ${musicName}` : `Phát nhạc nền ${musicName}`;
     if (labelNode) {
-      labelNode.textContent = playing ? "Đang phát · Cổ phong" : "Nhạc cổ phong";
+      labelNode.textContent = playing ? `Đang phát · ${musicName}` : musicName;
     }
   }
 
@@ -290,6 +291,7 @@
     if (customSrc) {
       if (!audioEl) {
         audioEl = new Audio(customSrc);
+        audioEl.preload = "auto";
         audioEl.loop = true;
         audioEl.volume = 0;
         audioEl.addEventListener("error", () => {
@@ -303,7 +305,7 @@
       try {
         await audioEl.play();
         updateUI(true);
-        fadeAudioElement(0.32);
+        fadeAudioElement(0.38);
         return true;
       } catch {
         // If custom audio failed because of missing file, fall back to synth if possible.

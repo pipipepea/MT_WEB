@@ -9,8 +9,6 @@
   const panels = tabs.map(tab => document.querySelector(tab.hash));
   if (panels.some(panel => !panel)) return;
 
-  const scrollCueWrap = document.querySelector("#scroll-tab-cue");
-  const scrollCueBtn = document.querySelector("#scroll-tab-next");
   let selected = -1;
   let transitionToken = 0;
   let leaveTimer;
@@ -284,7 +282,6 @@
 
     updateIndicator();
     revealTab();
-    updateScrollCue();
 
     if (!prevPanel) {
       revealNextPanel(nextPanel, direction, token, afterUnhide);
@@ -301,35 +298,11 @@
     }, 135);
   }
 
-  function updateScrollCue() {
-    if (!scrollCueWrap || !scrollCueBtn) return;
-    if (selected < 0) {
-      scrollCueWrap.hidden = true;
-      return;
-    }
-    scrollCueWrap.hidden = false;
-    if (selected < tabs.length - 1) {
-      scrollCueBtn.textContent = `Cuộn xuống để sang: ${tabs[selected + 1].textContent} →`;
-      scrollCueBtn.dataset.nextIndex = String(selected + 1);
-    } else {
-      scrollCueBtn.textContent = `← Cuộn lên đầu trang để quay lại ${tabs[selected - 1].textContent}`;
-      scrollCueBtn.dataset.nextIndex = String(selected - 1);
-    }
-  }
-
   function switchByWheel(nextIndex) {
     if (nextIndex < 0 || nextIndex >= panels.length || nextIndex === selected) return;
     showPanel(nextIndex, () => window.scrollTo({ top: 0, behavior: "instant" }));
     updateAddress(tabs[nextIndex].hash, true);
   }
-
-  scrollCueBtn?.addEventListener("click", () => {
-    const nextIndex = Number(scrollCueBtn.dataset.nextIndex);
-    if (Number.isInteger(nextIndex)) {
-      wheelCooldownUntil = Date.now() + 650;
-      switchByWheel(nextIndex);
-    }
-  });
 
   function destination(hash) {
     const target = document.getElementById(hash.slice(1));
@@ -463,4 +436,34 @@
   if (document.fonts) document.fonts.ready.then(() => { updateIndicator(); updateTabOverflow(); });
   syncAddress(true);
   updateTabOverflow();
+
+  const lightbox = document.querySelector("#feedback-lightbox");
+  if (lightbox instanceof HTMLDialogElement) {
+    const lightboxImg = lightbox.querySelector("#feedback-lightbox-img");
+    const lightboxCaption = lightbox.querySelector("#feedback-lightbox-caption");
+    const closeBtn = lightbox.querySelector(".feedback-lightbox-close");
+
+    document.addEventListener("click", event => {
+      const trigger = event.target instanceof Element
+        ? event.target.closest("[data-feedback-open]")
+        : null;
+      if (!trigger) return;
+      const src = trigger.getAttribute("data-src");
+      const thumbImg = trigger.querySelector("img");
+      const caption = trigger.getAttribute("data-caption") || "";
+      if (lightboxImg && src) {
+        lightboxImg.src = src;
+        lightboxImg.alt = thumbImg?.alt || caption || "Phản hồi của học viên";
+      }
+      if (lightboxCaption) {
+        lightboxCaption.textContent = caption;
+      }
+      lightbox.showModal();
+    });
+
+    closeBtn?.addEventListener("click", () => lightbox.close());
+    lightbox.addEventListener("click", event => {
+      if (event.target === lightbox) lightbox.close();
+    });
+  }
 })();
