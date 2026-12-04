@@ -19,7 +19,8 @@ Trang giới thiệu lớp tiếng Trung HSK 1–4 của cô Minh Thư, gồm l�
     │   ├── brand/
     │   │   ├── favicon.svg             # Logo vector con dấu chữ 明 (SVG)
     │   │   ├── favicon.png             # Biểu tượng con dấu chữ 明 (64×64 PNG)
-    │   │   └── apple-touch-icon.png    # Biểu tượng màn hình chính iOS/Android (180×180)
+    │   │   ├── apple-touch-icon.png    # Biểu tượng màn hình chính iOS/Android (180×180)
+    │   │   └── zalo-qr.png             # Mã QR liên hệ Zalo trực tiếp của cô Minh Thư
     │   ├── decor/
     │   │   ├── china-top-wall.svg      # Minh họa thủy mặc đầu trang
     │   │   └── china-bottom-scroll.svg # Tranh cuộn Vạn Lý Trường Thành cuối trang
