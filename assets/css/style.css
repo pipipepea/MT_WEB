@@ -766,16 +766,26 @@ summary { cursor: pointer; font-weight: 650; padding: .4rem 0; }
 .feedback-ig-link {
   display: inline-flex;
   align-items: center;
-  min-height: 2.3rem;
-  padding: .35rem .9rem;
-  border: 1px solid #e5b34f80;
-  border-radius: 2rem;
-  color: #ffe39a;
-  font-size: .875rem;
-  font-weight: 650;
-  transition: background-color .18s ease, border-color .18s ease;
+  justify-content: center;
+  width: 2.65rem;
+  height: 2.65rem;
+  flex: none;
+  border: 1.5px solid #f5cf7bcc;
+  border-radius: .75rem;
+  background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285aeb 90%);
+  color: #ffffff;
+  text-decoration: none;
+  box-shadow: 0 4px 12px #24040659;
+  transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease, filter .18s ease;
 }
-.feedback-ig-link:hover { background: #fff8ea14; border-color: #ffd883; }
+.feedback-ig-link:hover {
+  border-color: #ffe6a8;
+  transform: translateY(-2px) scale(1.04);
+  box-shadow: 0 6px 16px #24040680;
+  filter: brightness(1.06);
+  text-decoration: none;
+}
+.feedback-ig-icon { width: 1.55rem; height: 1.55rem; display: block; }
 .feedback-highlight {
   margin-top: 1.15rem;
   padding: .95rem 1.15rem;
