@@ -534,8 +534,9 @@ progress::-moz-progress-bar { background: #b8251c; }
 }
 .quiz-invite-link { display: inline-block; padding-block: .35rem; font-size: .875rem; }
 
-.course-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.1rem; }
+.course-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.35rem 1.1rem; padding-top: .5rem; }
 .course {
+  position: relative;
   padding: clamp(1.2rem, 2.5vw, 1.65rem);
   background: var(--white);
   border: 1px solid var(--line);
@@ -545,6 +546,20 @@ progress::-moz-progress-bar { background: #b8251c; }
   transition: border-color .22s ease, box-shadow .22s ease, background-color .22s ease;
 }
 .course:hover { background: #fffaf0; border-color: #d6a44e; border-top-color: var(--red); box-shadow: 0 .6rem 1.5rem #66191216; }
+.course-clip {
+  position: absolute;
+  top: -.78rem;
+  right: 1.15rem;
+  width: 1.45rem;
+  height: 2.35rem;
+  color: #c7881f;
+  pointer-events: none;
+  transform: rotate(9deg);
+  filter: drop-shadow(0 2px 3px #5c1a1233);
+  transition: transform .22s ease, color .22s ease;
+}
+.course-clip svg { display: block; width: 100%; height: 100%; }
+.course:hover .course-clip { transform: rotate(4deg) translateY(-1px); color: #b8251c; }
 .course-level { color: var(--red); font-size: .875rem; font-weight: 700; margin-bottom: .4rem; }
 .course h3 { margin-bottom: .7rem; }
 .course-list { list-style: none; padding: 0; margin: 0; display: grid; gap: .48rem; }
@@ -579,9 +594,17 @@ summary { cursor: pointer; font-weight: 650; padding: .4rem 0; }
 .price-list div { display: flex; flex-wrap: wrap; justify-content: space-between; column-gap: .75rem; padding-block: .65rem; border-bottom: 1px solid var(--line); }
 .price-list dd { font-weight: 650; color: var(--red); }
 .support { background: var(--white); }
+.support h2 {
+  color: #961b18;
+  background: linear-gradient(115deg, #7e1515 0%, #bd281c 56%, #be7217 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
 .support-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-block: 1.5rem 2rem; }
-.support-grid > div { border-top: 2px solid var(--line); padding-top: 1rem; transition: border-color .2s ease; }
-.support-grid > div:hover { border-top-color: var(--gold); }
+.support-grid > div { border-top: 2px solid #dfad4e; padding-top: 1rem; transition: border-color .2s ease; }
+.support-grid > div:hover { border-top-color: var(--red); }
+.support-grid h3 { color: var(--red); font-weight: 700; }
 .support-grid p { margin-top: .5rem; }
 /* ==================== 3. KHỐI LIÊN HỆ, CHÂN TRANG & PHẢN HỒI ==================== */
 .contact { background: linear-gradient(128deg, #7d1717 0%, #a3251b 55%, #b86618 100%); color: white; padding-block: clamp(2rem, 5vw, 3.75rem); overflow-x: hidden; overflow-x: clip; }
@@ -615,8 +638,41 @@ summary { cursor: pointer; font-weight: 650; padding: .4rem 0; }
 .contact-zalo-qr strong { display: block; font-size: .9rem; color: #fff8ea; line-height: 1.35; }
 .contact-zalo-qr span { display: block; font-size: .82rem; color: #f6dfd0; margin-top: .18rem; line-height: 1.35; }
 .site-footer { padding-block: .75rem; border-top: 1px solid var(--line); background: var(--paper); }
-.footer-links { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1.15rem; font-size: .92rem; }
-.footer-links a:hover { color: var(--red); text-decoration: underline; text-underline-offset: .2em; }
+.footer-links { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; }
+.footer-links a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.15rem;
+  padding: .28rem .85rem;
+  border-radius: 2rem;
+  border: 1px solid #d9b066;
+  background: #fff9ec;
+  color: #7a1616;
+  font-size: .85rem;
+  font-weight: 650;
+  text-decoration: none;
+  box-shadow: 0 2px 6px #6619120f;
+  transition: background-color .18s ease, border-color .18s ease, color .18s ease, transform .18s ease, box-shadow .18s ease;
+}
+.footer-links a:hover {
+  background: #fbe8ba;
+  border-color: var(--gold);
+  color: #5c0f10;
+  text-decoration: none;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 10px #6619121a;
+}
+.footer-links .footer-top-btn {
+  background: linear-gradient(135deg, #8f1d1d, #b2281e);
+  border-color: #e0aa47;
+  color: #fff6e0;
+}
+.footer-links .footer-top-btn:hover {
+  background: linear-gradient(135deg, #a62220, #c83324);
+  border-color: #ffd57a;
+  color: #ffffff;
+}
 .feedback-showcase {
   margin-top: clamp(2rem, 4.5vw, 3rem);
   padding: clamp(1.15rem, 3vw, 1.75rem);
@@ -733,6 +789,7 @@ summary { cursor: pointer; font-weight: 650; padding: .4rem 0; }
   height: auto;
   aspect-ratio: 4 / 5;
   object-fit: cover;
+  -webkit-user-drag: none;
   transition: transform .25s ease;
 }
 .feedback-trigger img.fb-pos-top { object-position: top center; }

@@ -413,7 +413,7 @@
   window.addEventListener("wheel", event => {
     if (Date.now() < wheelCooldownUntil) return;
     if (Math.abs(event.deltaX) > Math.abs(event.deltaY)) return;
-    if (event.target instanceof Element && event.target.closest("#site-tabs")) return;
+    if (event.target instanceof Element && event.target.closest("#site-tabs, #feedback-viewport")) return;
 
     const doc = document.documentElement;
     const atBottom = window.scrollY + window.innerHeight >= doc.scrollHeight - 8;
@@ -452,10 +452,14 @@
 
   let suppressFeedbackClick = false;
   let onLightboxStateChange = null;
+  let refreshFeedbackTriggers = null;
   const lightbox = document.querySelector("#feedback-lightbox");
   if (lightbox instanceof HTMLElement) {
     const FEEDBACK_SRC_RE = /^assets\/images\/feedback\/[a-z0-9_-]+\.(?:jpe?g|png|webp)$/i;
-    const feedbackTriggers = [...document.querySelectorAll("[data-feedback-open]:not([data-clone])")];
+    let feedbackTriggers = [...document.querySelectorAll("[data-feedback-open]:not([data-clone])")];
+    refreshFeedbackTriggers = () => {
+      feedbackTriggers = [...document.querySelectorAll("[data-feedback-open]:not([data-clone])")];
+    };
     const lightboxImg = lightbox.querySelector("#feedback-lightbox-img");
     const lightboxCaption = lightbox.querySelector("#feedback-lightbox-caption");
     const lightboxCount = lightbox.querySelector("#feedback-lightbox-count");
@@ -550,22 +554,9 @@
   const track = carousel?.querySelector(".feedback-track");
   const teacherPanel = document.querySelector("#gioi-thieu");
   if (carousel && viewport && track) {
-    const originalCards = [...track.querySelectorAll(".feedback-card")];
-    if (originalCards.length) {
-      originalCards.forEach((card, idx) => {
-        const clone = card.cloneNode(true);
-        clone.dataset.clone = "true";
-        clone.setAttribute("aria-hidden", "true");
-        const cloneBtn = clone.querySelector("[data-feedback-open]");
-        if (cloneBtn) {
-          cloneBtn.dataset.clone = "true";
-          cloneBtn.dataset.feedbackIndex = String(idx);
-          cloneBtn.tabIndex = -1;
-        }
-        track.append(clone);
-      });
-
-      const firstClone = track.querySelector('[data-clone="true"]');
+    const baseCards = [...track.querySelectorAll(".feedback-card")];
+    if (baseCards.length) {
+      let firstClone = null;
       let rafId = null;
       let lastTime = 0;
       let scrollPos = 0;
@@ -581,11 +572,58 @@
       let suppressTimer = null;
 
       function getLoopWidth() {
-        if (firstClone && originalCards[0]) {
-          const w = firstClone.offsetLeft - originalCards[0].offsetLeft;
+        const firstOriginal = track.querySelector(".feedback-card:not([data-clone])");
+        if (firstClone && firstOriginal) {
+          const w = firstClone.offsetLeft - firstOriginal.offsetLeft;
           if (w > 0) return w;
         }
         return track.scrollWidth / 2;
+      }
+
+      function wrapPos(pos, loopWidth) {
+        if (!loopWidth || loopWidth <= 0) return Math.max(0, pos);
+        return ((pos % loopWidth) + loopWidth) % loopWidth;
+      }
+
+      function rebuildShuffledTrack() {
+        const shuffled = [...baseCards];
+        for (let i = shuffled.length - 1; i > 0; i -= 1) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+        }
+
+        const fragment = document.createDocumentFragment();
+        shuffled.forEach((card, idx) => {
+          delete card.dataset.clone;
+          card.removeAttribute("aria-hidden");
+          const btn = card.querySelector("[data-feedback-open]");
+          if (btn) {
+            delete btn.dataset.clone;
+            btn.dataset.feedbackIndex = String(idx);
+            btn.removeAttribute("tabindex");
+          }
+          fragment.append(card);
+        });
+
+        firstClone = null;
+        shuffled.forEach((card, idx) => {
+          const clone = card.cloneNode(true);
+          clone.dataset.clone = "true";
+          clone.setAttribute("aria-hidden", "true");
+          const cloneBtn = clone.querySelector("[data-feedback-open]");
+          if (cloneBtn) {
+            cloneBtn.dataset.clone = "true";
+            cloneBtn.dataset.feedbackIndex = String(idx);
+            cloneBtn.tabIndex = -1;
+          }
+          if (!firstClone) firstClone = clone;
+          fragment.append(clone);
+        });
+
+        track.replaceChildren(fragment);
+        if (typeof refreshFeedbackTriggers === "function") refreshFeedbackTriggers();
+        scrollPos = 0;
+        viewport.scrollLeft = 0;
       }
 
       function canGlide() {
@@ -618,8 +656,7 @@
 
         const loopWidth = getLoopWidth();
         if (loopWidth > 0) {
-          scrollPos += 28 * dt;
-          while (scrollPos >= loopWidth) scrollPos -= loopWidth;
+          scrollPos = wrapPos(scrollPos + 30 * dt, loopWidth);
           viewport.scrollLeft = scrollPos;
         }
         rafId = window.requestAnimationFrame(stepGlide);
@@ -628,7 +665,7 @@
       function startGlide(syncFromDom = false) {
         if (syncFromDom) {
           const loopWidth = getLoopWidth();
-          scrollPos = loopWidth > 0 ? viewport.scrollLeft % loopWidth : viewport.scrollLeft;
+          scrollPos = wrapPos(viewport.scrollLeft, loopWidth);
           viewport.scrollLeft = scrollPos;
         }
         if (!canGlide()) return;
@@ -638,7 +675,7 @@
         }
       }
 
-      function scheduleResume(delayMs = 1200) {
+      function scheduleResume(delayMs = 550) {
         window.clearTimeout(resumeTimer);
         resumeTimer = window.setTimeout(() => {
           pausedByTouchOrWheel = false;
@@ -648,8 +685,26 @@
 
       onLightboxStateChange = open => {
         pausedByLightbox = open;
-        if (open) stopGlide();
-        else startGlide(true);
+        if (open) {
+          window.clearTimeout(resumeTimer);
+          stopGlide();
+          return;
+        }
+        pausedByHover = false;
+        pausedByFocus = false;
+        pausedByTouchOrWheel = false;
+        window.clearTimeout(resumeTimer);
+        if (document.activeElement instanceof HTMLElement && carousel.contains(document.activeElement)) {
+          document.activeElement.blur();
+        }
+        startGlide(true);
+        window.requestAnimationFrame(() => {
+          if (document.activeElement instanceof HTMLElement && carousel.contains(document.activeElement)) {
+            document.activeElement.blur();
+          }
+          pausedByFocus = false;
+          startGlide(true);
+        });
       };
 
       carousel.addEventListener("mouseenter", () => { pausedByHover = true; stopGlide(); });
@@ -662,17 +717,25 @@
         }
       });
 
+      viewport.addEventListener("dragstart", event => event.preventDefault());
       viewport.addEventListener("touchstart", () => {
         pausedByTouchOrWheel = true;
         window.clearTimeout(resumeTimer);
         stopGlide();
       }, { passive: true });
-      viewport.addEventListener("touchend", () => scheduleResume(1200), { passive: true });
-      viewport.addEventListener("wheel", () => {
+      viewport.addEventListener("touchend", () => scheduleResume(900), { passive: true });
+      viewport.addEventListener("wheel", event => {
+        const delta = Math.abs(event.deltaX) > Math.abs(event.deltaY) ? event.deltaX : event.deltaY;
+        if (!delta) return;
+        event.preventDefault();
+        event.stopPropagation();
+        const loopWidth = getLoopWidth();
         pausedByTouchOrWheel = true;
         stopGlide();
-        scheduleResume(1200);
-      }, { passive: true });
+        scrollPos = wrapPos(viewport.scrollLeft + delta * 1.45, loopWidth);
+        viewport.scrollLeft = scrollPos;
+        scheduleResume(450);
+      }, { passive: false });
 
       viewport.addEventListener("pointerdown", event => {
         if (event.pointerType === "touch" || event.button !== 0) return;
@@ -691,7 +754,9 @@
           viewport.classList.add("is-dragging");
         }
         if (moved) {
-          viewport.scrollLeft = dragStartScroll - dx;
+          const loopWidth = getLoopWidth();
+          scrollPos = wrapPos(dragStartScroll - dx * 1.25, loopWidth);
+          viewport.scrollLeft = scrollPos;
         }
       });
 
@@ -715,14 +780,19 @@
       });
 
       document.addEventListener("mt:panel-enter", event => {
-        if (event.detail?.id === "gioi-thieu") startGlide(true);
-        else stopGlide();
+        if (event.detail?.id === "gioi-thieu") {
+          rebuildShuffledTrack();
+          startGlide(false);
+        } else {
+          stopGlide();
+        }
       });
       document.addEventListener("visibilitychange", () => {
         if (document.hidden) stopGlide();
         else startGlide(true);
       });
 
+      rebuildShuffledTrack();
       startGlide(false);
     }
   }
