@@ -74,6 +74,7 @@ nav a:hover, .site-footer a:hover { text-decoration: underline; }
   display: inline-flex;
   justify-content: center;
   align-items: center;
+  gap: .5rem;
   min-height: 2.875rem;
   padding: .6rem 1.25rem;
   border: 1px solid transparent;
@@ -101,6 +102,7 @@ nav a:hover, .site-footer a:hover { text-decoration: underline; }
 .button-light:hover { background: #ffffff; transform: translateY(-1px); }
 .button-outline-light { border-color: #ffd883b3; background: transparent; color: #fff8ea; }
 .button-outline-light:hover { background: #fff8ea1a; border-color: #ffe29a; }
+.social-icon { width: 1.15rem; height: 1.15rem; flex: none; display: inline-block; }
 
 .hero { position: relative; isolation: isolate; padding-block: clamp(2.5rem, 5.5vw, 4.75rem); overflow-x: hidden; overflow-x: clip; }
 .hero-calligraphy-bg {
@@ -694,6 +696,7 @@ summary { cursor: pointer; font-weight: 650; padding: .4rem 0; }
   transition: background-color .18s ease, border-color .18s ease;
 }
 .contact-zalo-qr:hover { background: #2c070999; border-color: #ffd88399; }
+.contact-zalo-qr[hidden] { display: none; }
 .contact-zalo-qr img {
   width: 4.5rem;
   height: 4.5rem;
@@ -711,6 +714,7 @@ summary { cursor: pointer; font-weight: 650; padding: .4rem 0; }
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  gap: .4rem;
   min-height: 2.15rem;
   padding: .28rem .85rem;
   border-radius: 2rem;
@@ -741,6 +745,7 @@ summary { cursor: pointer; font-weight: 650; padding: .4rem 0; }
   border-color: #ffd57a;
   color: #ffffff;
 }
+.footer-links .social-icon { width: 1rem; height: 1rem; }
 .feedback-showcase {
   margin-top: clamp(2rem, 4.5vw, 3rem);
   padding: clamp(1.15rem, 3vw, 1.75rem);
