@@ -33,9 +33,13 @@
     }
   }
 
+  const IDLE_PAUSE_MS = 45_000;
   let isPlaying = false;
   let audioEl = null;
   let fadeTimer = null;
+  let idleTimer = null;
+  let pausedByIdle = false;
+  let lastActivityMark = 0;
 
   // Web Audio synthesis state: 8-bar pentatonic Jiangnan-style guzheng + bamboo flute loop
   let ctx = null;
@@ -295,6 +299,8 @@
         return false;
       }
       updateUI(true);
+      pausedByIdle = false;
+      resetIdleTimer();
       masterGain.gain.cancelScheduledValues(ctx.currentTime);
       masterGain.gain.setTargetAtTime(0.13, ctx.currentTime, 0.24);
       nextStepTime = ctx.currentTime + 0.05;
@@ -328,6 +334,8 @@
       try {
         await audioEl.play();
         updateUI(true);
+        pausedByIdle = false;
+        resetIdleTimer();
         fadeAudioElement(0.38);
         return true;
       } catch {
@@ -345,7 +353,23 @@
     return startSynthMusic();
   }
 
+  function clearIdleTimer() {
+    window.clearTimeout(idleTimer);
+    idleTimer = null;
+  }
+
+  function resetIdleTimer() {
+    clearIdleTimer();
+    if (!isPlaying || document.hidden) return;
+    idleTimer = window.setTimeout(() => {
+      if (!isPlaying) return;
+      pausedByIdle = true;
+      stopMusic();
+    }, IDLE_PAUSE_MS);
+  }
+
   function stopMusic() {
+    clearIdleTimer();
     updateUI(false);
     if (customSrc && audioEl) {
       fadeAudioElement(0, () => {
@@ -359,6 +383,43 @@
       masterGain.gain.cancelScheduledValues(ctx.currentTime);
       masterGain.gain.setTargetAtTime(0.0001, ctx.currentTime, 0.08);
     }
+  }
+
+  function pauseImmediatelyForBackground() {
+    clearIdleTimer();
+    if (!isPlaying) return;
+    pausedByIdle = true;
+    updateUI(false);
+    window.clearInterval(fadeTimer);
+    if (audioEl) {
+      audioEl.volume = 0;
+      audioEl.pause();
+    }
+    window.clearInterval(schedulerTimer);
+    schedulerTimer = null;
+    if (ctx && masterGain) {
+      masterGain.gain.cancelScheduledValues(ctx.currentTime);
+      masterGain.gain.setTargetAtTime(0.0001, ctx.currentTime, 0.04);
+    }
+  }
+
+  function handleUserInteraction(event) {
+    if (event.target instanceof Element && event.target.closest("#bg-music-toggle")) return;
+    if (isPlaying) {
+      resetIdleTimer();
+      return;
+    }
+    if (pausedByIdle && !readMuted() && !document.hidden) {
+      pausedByIdle = false;
+      startMusic();
+    }
+  }
+
+  function handlePassiveActivity() {
+    const now = Date.now();
+    if (now - lastActivityMark < 1000) return;
+    lastActivityMark = now;
+    if (isPlaying) resetIdleTimer();
   }
 
   function detachUnlockListeners() {
@@ -378,6 +439,7 @@
 
   toggle.addEventListener("click", async () => {
     detachUnlockListeners();
+    pausedByIdle = false;
     if (isPlaying) {
       writeMuted(true);
       stopMusic();
@@ -387,30 +449,20 @@
     }
   });
 
-  document.addEventListener("visibilitychange", async () => {
+  document.addEventListener("pointerdown", handleUserInteraction, { passive: true });
+  document.addEventListener("touchstart", handleUserInteraction, { passive: true });
+  document.addEventListener("wheel", handleUserInteraction, { passive: true });
+  document.addEventListener("keydown", handleUserInteraction, { passive: true });
+  document.addEventListener("pointermove", handlePassiveActivity, { passive: true });
+  document.addEventListener("scroll", handlePassiveActivity, { passive: true });
+
+  document.addEventListener("visibilitychange", () => {
     if (document.hidden) {
-      if (isPlaying && ctx && masterGain) {
-        window.clearInterval(schedulerTimer);
-        schedulerTimer = null;
-        masterGain.gain.setTargetAtTime(0.0001, ctx.currentTime, 0.05);
-      } else if (isPlaying && audioEl) {
-        audioEl.pause();
-      }
-      return;
-    }
-    if (isPlaying) {
-      if (audioEl && customSrc) {
-        audioEl.play().catch(() => {});
-      } else if (ctx && masterGain) {
-        if (ctx.state === "suspended") await ctx.resume();
-        masterGain.gain.setTargetAtTime(0.13, ctx.currentTime, 0.2);
-        nextStepTime = ctx.currentTime + 0.06;
-        window.clearInterval(schedulerTimer);
-        schedulerTimer = window.setInterval(scheduleLoop, 120);
-        scheduleLoop();
-      }
+      pauseImmediatelyForBackground();
     }
   });
+  window.addEventListener("blur", pauseImmediatelyForBackground);
+  window.addEventListener("pagehide", pauseImmediatelyForBackground);
 
   updateUI(false);
   if (!readMuted()) {
