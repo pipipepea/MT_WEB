@@ -163,13 +163,21 @@
     tabsWrap.dataset.overflowRight = String(maxScroll - tablist.scrollLeft > 4);
   }
 
-  function revealTab() {
+  function revealTab(smooth = false) {
     const tab = tabs[selected];
     if (!tab) return;
-    if (tab.offsetLeft < tablist.scrollLeft) {
-      tablist.scrollLeft = tab.offsetLeft;
-    } else if (tab.offsetLeft + tab.offsetWidth > tablist.scrollLeft + tablist.clientWidth) {
-      tablist.scrollLeft = tab.offsetLeft + tab.offsetWidth - tablist.clientWidth;
+    const maxScroll = Math.max(0, tablist.scrollWidth - tablist.clientWidth);
+    if (maxScroll > 2) {
+      const targetScroll = Math.max(
+        0,
+        Math.min(maxScroll, tab.offsetLeft - (tablist.clientWidth - tab.offsetWidth) / 2)
+      );
+      if (smooth && typeof tablist.scrollTo === "function") {
+        tablist.scrollTo({ left: targetScroll, behavior: "smooth" });
+      } else {
+        tablist.scrollLeft = targetScroll;
+      }
+      window.setTimeout(updateTabOverflow, smooth ? 360 : 0);
     }
     updateTabOverflow();
   }
@@ -284,7 +292,7 @@
     });
 
     updateIndicator();
-    revealTab();
+    revealTab(prevPanel !== null);
 
     if (!prevPanel) {
       revealNextPanel(nextPanel, direction, token, afterUnhide);
@@ -444,7 +452,7 @@
   }, { passive: true });
   window.addEventListener("hashchange", () => syncAddress());
   window.addEventListener("popstate", () => syncAddress());
-  window.addEventListener("resize", () => { updateHeaderOffset(); updateIndicator(); revealTab(); });
+  window.addEventListener("resize", () => { updateHeaderOffset(); updateIndicator(); revealTab(false); });
   document.addEventListener("visibilitychange", scheduleEntrance);
   if (document.fonts) document.fonts.ready.then(() => { updateIndicator(); updateTabOverflow(); });
   syncAddress(true);
@@ -534,6 +542,59 @@
     lightbox.addEventListener("click", event => {
       if (event.target === lightbox) closeLightbox();
     });
+
+    const lightboxStage = lightbox.querySelector(".feedback-lightbox-stage");
+    if (lightboxStage && lightboxImg) {
+      let lbPointerId = null;
+      let lbStartX = 0;
+      let lbStartY = 0;
+      let lbDeltaX = 0;
+      let lbAxis = null;
+
+      lightboxStage.addEventListener("dragstart", event => event.preventDefault());
+
+      lightboxStage.addEventListener("pointerdown", event => {
+        if (event.button !== 0 && event.pointerType !== "touch") return;
+        if (event.target instanceof Element && event.target.closest(".feedback-lightbox-nav")) return;
+        lbPointerId = event.pointerId;
+        lbStartX = event.clientX;
+        lbStartY = event.clientY;
+        lbDeltaX = 0;
+        lbAxis = null;
+      });
+
+      window.addEventListener("pointermove", event => {
+        if (lbPointerId === null || event.pointerId !== lbPointerId) return;
+        const dx = event.clientX - lbStartX;
+        const dy = event.clientY - lbStartY;
+        if (!lbAxis && (Math.abs(dx) > 6 || Math.abs(dy) > 6)) {
+          lbAxis = Math.abs(dx) >= Math.abs(dy) ? "x" : "y";
+          if (lbAxis === "x") lightboxStage.classList.add("is-dragging");
+        }
+        if (lbAxis === "x") {
+          lbDeltaX = dx;
+          lightboxImg.style.transition = "none";
+          lightboxImg.style.transform = `translateX(${Math.max(-90, Math.min(90, dx * 0.45))}px)`;
+        }
+      });
+
+      const finishLightboxSwipe = event => {
+        if (lbPointerId === null || event.pointerId !== lbPointerId) return;
+        lbPointerId = null;
+        lightboxStage.classList.remove("is-dragging");
+        lightboxImg.style.transition = "";
+        lightboxImg.style.transform = "";
+        if (lbAxis === "x") {
+          if (lbDeltaX <= -45) openFeedbackAt(activeFeedbackIndex + 1);
+          else if (lbDeltaX >= 45) openFeedbackAt(activeFeedbackIndex - 1);
+        }
+        lbDeltaX = 0;
+        lbAxis = null;
+      };
+      window.addEventListener("pointerup", finishLightboxSwipe);
+      window.addEventListener("pointercancel", finishLightboxSwipe);
+    }
+
     document.addEventListener("keydown", event => {
       if (!isLightboxOpen()) return;
       if (event.key === "ArrowLeft") {
@@ -718,17 +779,111 @@
       });
 
       viewport.addEventListener("dragstart", event => event.preventDefault());
-      viewport.addEventListener("touchstart", () => {
-        pausedByTouchOrWheel = true;
-        window.clearTimeout(resumeTimer);
+
+      let touchStartX = 0;
+      let touchStartY = 0;
+      let lastTouchX = 0;
+      let lastTouchTime = 0;
+      let touchAxis = null;
+      let touchVelocity = 0;
+      let inertiaRafId = null;
+      let inertiaVel = 0;
+      let inertiaLastTime = 0;
+
+      function stopInertia() {
+        if (inertiaRafId !== null) {
+          window.cancelAnimationFrame(inertiaRafId);
+          inertiaRafId = null;
+        }
+        inertiaVel = 0;
+        inertiaLastTime = 0;
+      }
+
+      function stepInertia(now) {
+        if (Math.abs(inertiaVel) < 35 || !teacherPanel || teacherPanel.hidden || pausedByLightbox) {
+          stopInertia();
+          pausedByTouchOrWheel = false;
+          startGlide(false);
+          return;
+        }
+        if (!inertiaLastTime) inertiaLastTime = now;
+        const dt = Math.min(0.05, (now - inertiaLastTime) / 1000);
+        inertiaLastTime = now;
+
+        const loopWidth = getLoopWidth();
+        if (loopWidth > 0) {
+          scrollPos = wrapPos(scrollPos + inertiaVel * dt, loopWidth);
+          viewport.scrollLeft = scrollPos;
+        }
+        inertiaVel *= Math.pow(0.92, dt * 60);
+        inertiaRafId = window.requestAnimationFrame(stepInertia);
+      }
+
+      viewport.addEventListener("touchstart", event => {
+        if (!event.touches || event.touches.length !== 1) return;
+        const touch = event.touches[0];
+        stopInertia();
         stopGlide();
+        window.clearTimeout(resumeTimer);
+        pausedByTouchOrWheel = true;
+        touchStartX = touch.clientX;
+        touchStartY = touch.clientY;
+        lastTouchX = touch.clientX;
+        lastTouchTime = performance.now();
+        touchAxis = null;
+        touchVelocity = 0;
       }, { passive: true });
-      viewport.addEventListener("touchend", () => scheduleResume(900), { passive: true });
+
+      viewport.addEventListener("touchmove", event => {
+        if (!event.touches || event.touches.length !== 1) return;
+        const touch = event.touches[0];
+        const dx = touch.clientX - touchStartX;
+        const dy = touch.clientY - touchStartY;
+        if (!touchAxis && (Math.abs(dx) > 6 || Math.abs(dy) > 6)) {
+          touchAxis = Math.abs(dx) >= Math.abs(dy) ? "x" : "y";
+        }
+        if (touchAxis === "x") {
+          event.preventDefault();
+          const now = performance.now();
+          const dtMs = Math.max(1, now - lastTouchTime);
+          const stepX = lastTouchX - touch.clientX;
+          const instantVel = stepX / dtMs;
+          touchVelocity = touchVelocity * 0.45 + instantVel * 0.55;
+          lastTouchX = touch.clientX;
+          lastTouchTime = now;
+
+          const loopWidth = getLoopWidth();
+          scrollPos = wrapPos(scrollPos + stepX, loopWidth);
+          viewport.scrollLeft = scrollPos;
+        }
+      }, { passive: false });
+
+      const finishViewportTouch = () => {
+        if (touchAxis === "x") {
+          suppressFeedbackClick = true;
+          window.clearTimeout(suppressTimer);
+          suppressTimer = window.setTimeout(() => { suppressFeedbackClick = false; }, 120);
+          if (Math.abs(touchVelocity) > 0.06) {
+            inertiaVel = Math.max(-2.4, Math.min(2.4, touchVelocity)) * 1000;
+            inertiaLastTime = 0;
+            inertiaRafId = window.requestAnimationFrame(stepInertia);
+            return;
+          }
+          pausedByTouchOrWheel = false;
+          startGlide(false);
+          return;
+        }
+        scheduleResume(450);
+      };
+      viewport.addEventListener("touchend", finishViewportTouch, { passive: true });
+      viewport.addEventListener("touchcancel", finishViewportTouch, { passive: true });
+
       viewport.addEventListener("wheel", event => {
         const delta = Math.abs(event.deltaX) > Math.abs(event.deltaY) ? event.deltaX : event.deltaY;
         if (!delta) return;
         event.preventDefault();
         event.stopPropagation();
+        stopInertia();
         const loopWidth = getLoopWidth();
         pausedByTouchOrWheel = true;
         stopGlide();
@@ -739,6 +894,7 @@
 
       viewport.addEventListener("pointerdown", event => {
         if (event.pointerType === "touch" || event.button !== 0) return;
+        stopInertia();
         dragging = true;
         moved = false;
         dragStartX = event.clientX;
@@ -768,6 +924,17 @@
           suppressFeedbackClick = true;
           window.clearTimeout(suppressTimer);
           suppressTimer = window.setTimeout(() => { suppressFeedbackClick = false; }, 120);
+          if (document.activeElement instanceof HTMLElement && carousel.contains(document.activeElement)) {
+            document.activeElement.blur();
+          }
+          pausedByFocus = false;
+          window.requestAnimationFrame(() => {
+            if (document.activeElement instanceof HTMLElement && carousel.contains(document.activeElement)) {
+              document.activeElement.blur();
+            }
+            pausedByFocus = false;
+            startGlide(true);
+          });
         }
         startGlide(true);
       });

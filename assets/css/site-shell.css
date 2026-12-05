@@ -28,11 +28,52 @@ body[data-season="teachers"] { --season-glow: #f8e3cb; --season-accent: #ca882c;
 .site-tabs-wrap {
   position: relative;
   display: block;
-  padding: 0;
-  border-top: 1px solid var(--line);
+  padding: .38rem 0;
+  border-top: 1px solid #d6a44e80;
+  background: var(--paper);
 }
-.site-tabs-wrap::before,
-.site-tabs-wrap::after {
+.scroll-bar-shell {
+  display: flex;
+  align-items: center;
+  position: relative;
+}
+.scroll-roller {
+  flex: none;
+  position: relative;
+  z-index: 3;
+  width: .78rem;
+  height: 3.15rem;
+  border-radius: .28rem;
+  background: linear-gradient(90deg, #520d0e 0%, #9b211a 46%, #6a1314 100%);
+  border: 1px solid #d89b32;
+  box-shadow: inset 0 0 0 1px #ffdf8c40, 0 2px 6px #3f0a0b38;
+}
+.scroll-roller.is-left { margin-right: -2px; }
+.scroll-roller.is-right { margin-left: -2px; }
+.scroll-roller::before,
+.scroll-roller::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 1.02rem;
+  height: .34rem;
+  border-radius: .16rem;
+  background: linear-gradient(90deg, #b87616, #ffe79e 52%, #b87616);
+  box-shadow: 0 1px 2px #420b0d4d;
+}
+.scroll-roller::before { top: -.24rem; }
+.scroll-roller::after { bottom: -.24rem; }
+.site-tabs-inner {
+  position: relative;
+  flex: 1 1 auto;
+  min-width: 0;
+  background: linear-gradient(180deg, #fdf3d8 0%, #f6e4b8 52%, #eed59a 100%);
+  border-block: 1.5px solid #cf9129;
+  box-shadow: inset 0 1px 0 #fffaf0, inset 0 -1px 0 #b8741666, 0 3px 10px #5c161218;
+}
+.site-tabs-inner::before,
+.site-tabs-inner::after {
   content: "";
   position: absolute;
   top: 0;
@@ -41,24 +82,25 @@ body[data-season="teachers"] { --season-glow: #f8e3cb; --season-accent: #ca882c;
   pointer-events: none;
   z-index: 2;
   opacity: 0;
-  transition: opacity .2s ease;
+  transition: opacity .22s ease;
 }
-.site-tabs-wrap::before {
+.site-tabs-inner::before {
   left: 0;
-  background: linear-gradient(90deg, var(--paper) 20%, transparent);
+  background: linear-gradient(90deg, #f3dca3 22%, transparent);
 }
-.site-tabs-wrap::after {
+.site-tabs-inner::after {
   right: 0;
-  background: linear-gradient(270deg, var(--paper) 20%, transparent);
+  background: linear-gradient(270deg, #f3dca3 22%, transparent);
 }
-.site-tabs-wrap[data-overflow-left="true"]::before { opacity: 1; }
-.site-tabs-wrap[data-overflow-right="true"]::after { opacity: 1; }
+.site-tabs-inner[data-overflow-left="true"]::before { opacity: 1; }
+.site-tabs-inner[data-overflow-right="true"]::after { opacity: 1; }
 
 .site-tabs {
   display: flex;
-  gap: .2rem;
+  gap: .18rem;
   align-items: stretch;
   position: relative;
+  padding-inline: .35rem;
   overflow-x: auto;
   scrollbar-width: none;
   -ms-overflow-style: none;
@@ -69,15 +111,20 @@ body[data-season="teachers"] { --season-glow: #f8e3cb; --season-accent: #ca882c;
   display: inline-flex;
   align-items: center;
   white-space: nowrap;
-  min-height: 3rem;
-  padding: .5rem clamp(.75rem, 2vw, 1.1rem);
+  min-height: 2.7rem;
+  padding: .42rem clamp(.72rem, 2vw, 1.05rem);
   border-radius: .35rem .35rem 0 0;
-  color: var(--muted);
+  color: #63281d;
+  font-weight: 600;
   transition: background-color .22s ease-out, color .22s ease-out;
 }
-.site-tabs > a:hover { background: var(--season-glow); color: var(--season-ink); text-decoration: none; }
+.site-tabs > a:hover { background: #fff8e699; color: #8c1616; text-decoration: none; }
 .site-tabs > a:focus-visible { outline-offset: -4px; }
-.site-tabs > a[aria-selected="true"] { color: var(--season-ink); background: var(--season-glow); }
+.site-tabs > a[aria-selected="true"] {
+  color: #8c1616;
+  font-weight: 700;
+  background: linear-gradient(180deg, #fffaf0, #fce6b2);
+}
 .site-tab-indicator {
   position: absolute;
   pointer-events: none;
@@ -356,6 +403,9 @@ main[data-tabs-enabled] > [role="tabpanel"][data-panel-state="enter"] {
 }
 
 @media (max-width: 45rem) {
+  .scroll-roller { width: .66rem; height: 2.85rem; }
+  .scroll-roller::before, .scroll-roller::after { width: .88rem; height: .3rem; }
+  .site-tabs > a { min-height: 2.45rem; padding: .35rem .72rem; font-size: .875rem; }
   [data-from="left"] { --from-x: -2.6rem; }
   [data-from="right"] { --from-x: 2.6rem; }
   [data-from="bottom"] { --from-y: 2.2rem; }

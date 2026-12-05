@@ -750,6 +750,7 @@ summary { cursor: pointer; font-weight: 650; padding: .4rem 0; }
   scrollbar-width: none;
   -ms-overflow-style: none;
   -webkit-overflow-scrolling: touch;
+  touch-action: pan-y;
   padding: .25rem .4rem .55rem;
   cursor: grab;
   user-select: none;
@@ -883,12 +884,18 @@ summary { cursor: pointer; font-weight: 650; padding: .4rem 0; }
   background: #f3e8d6;
   border-radius: .55rem;
   overflow: hidden;
+  user-select: none;
+  cursor: grab;
 }
+.feedback-lightbox-stage.is-dragging { cursor: grabbing; }
 .feedback-lightbox-stage img {
   display: block;
   width: 100%;
   max-height: 75vh;
   object-fit: contain;
+  touch-action: pan-y;
+  -webkit-user-drag: none;
+  transition: transform .22s ease;
 }
 .feedback-lightbox-nav {
   position: absolute;
@@ -969,7 +976,7 @@ summary { cursor: pointer; font-weight: 650; padding: .4rem 0; }
 @media (max-width: 45rem) {
   .wrap { width: min(100% - 2rem, 71.25rem); }
   .header-inner { flex-wrap: wrap; gap: .75rem .45rem; padding-block: .7rem; min-height: 0; }
-  nav { order: 3; width: 100%; font-size: .875rem; gap: .35rem 1.1rem; padding-block: .25rem; }
+  nav:not(.site-tabs-wrap) { order: 3; width: 100%; font-size: .875rem; gap: .35rem 1.1rem; padding-block: .25rem; }
   .header-contact { margin-left: auto; min-height: 2.5rem; font-size: .875rem; padding-inline: .6rem; }
   .hero-grid, .practice-grid, .teacher-grid, .course-grid { grid-template-columns: 1fr; }
   .hero-portrait { width: min(100% - .5rem, 25rem); margin-inline: auto; }
